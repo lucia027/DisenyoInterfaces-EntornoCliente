@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript, eventos, tablas y cálculos | Apuntes de examen</title>
+
+    <!-- CSS rosa y Bootstrap 5.3.6 local: conserva este enlace. -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- defer ejecuta el JS cuando el HTML está disponible. -->
+    <script src="validar.js" defer></script>
+</head>
+<body class="pagina-ejercicios">
+
+    <!--
+        GUÍA PARA COPIAR Y PEGAR EN EL EXAMEN
+        1. Ctrl+F: busca INICIO EJERCICIO o el nombre del apartado.
+        2. Copia el bloque <section data-demo="..."> completo y su script, si existe.
+        3. Conserva los enlaces a styles.css y validar.js del head.
+        4. En validar.js busca la función iniciarDemo_ con el mismo nombre.
+        5. En styles.css busca data-demo="..." para modificar la práctica.
+        6. Conserva id, data-id-original y for juntos (se usan desde JS).
+        7. Las imágenes se guardan en imagenes/; cambia src para usar las tuyas.
+        Las prácticas son independientes: no necesitas copiar esta cabecera.
+    -->
+
+    <header class="cabecera-hoja">
+        <h1>JavaScript, eventos, tablas y cálculos</h1>
+        <p>12 bloques de consulta y prácticas. Copia el código desde VS Code.</p>
+        <!-- Enlaces opcionales a los otros dos archivos. -->
+        <nav class="enlaces-hoja" aria-label="Otros apuntes">
+            <a href="index_formularios.html">Formularios y validaciones</a>
+            <a href="index_diseno.html">Diseño de interfaces, CSS y Bootstrap</a>
+        </nav>
+    </header>
+
+    <!-- ÍNDICE DE BÚSQUEDA: estos títulos son los mismos que los comentarios de cada bloque. -->
+    <!--
+        02. JavaScript básico y arrays | basicos
+        03. Eventos del ratón | raton
+        04. Eventos del formulario y teclado | eventos_form
+        05. Contadores y fecha actual | contador
+        08. Listas dobles interactivas | listas
+        16. Tabla dinámica de sucursales | tabla_sucursales
+        17. Panadería: cesta de compra | panaderia
+        18. Talleres Vives: factura con IVA | talleres
+        19. Copiar al portapapeles W3Schools | clipboard
+        20. Países: autocomplete y filtros W3Schools | paises
+        21. Google Charts: líneas, columnas, área y GeoChart | google_charts
+        22. Leaflet: GeoJSON y temperaturas | leaflet
+    -->
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: basicos | 02. JavaScript básico y arrays
+        Fuente: PractivaJS.js
+        Qué practica: Variables, const/let, template literals, push, for/of, while, funciones, módulo %, suma, área y perímetro.
+        JS: iniciarDemo_basicos() en validar.js.
+        CSS: busca data-demo="basicos" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">02. JavaScript básico y arrays</h2>
+
+    <section data-demo="basicos" id="ejercicio-basicos" class="ejercicio">
+        <main class="kit-demo-simple">
+            <h1>JavaScript básico y arrays</h1>
+            <p>Prueba de variables, funciones, bucles y arrays. También puedes abrir F12 → Consola.</p>
+            <button class="btn btn-primary" id="probarJS">Ejecutar ejemplos</button>
+            <pre class="kit-output mt-3" id="salidaJS"></pre>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_basicos();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: basicos -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: raton | 03. Eventos del ratón
+        Fuente: EventoMouse.html
+        Qué practica: click, dblclick, mouseover y mouseout. Caja interactiva y registro de eventos.
+        JS: iniciarDemo_raton() en validar.js.
+        CSS: busca data-demo="raton" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">03. Eventos del ratón</h2>
+
+    <section data-demo="raton" id="ejercicio-raton" class="ejercicio">
+        <!--
+            Nota de adaptación: Se corrigen las unidades CSS y se sustituye el alert repetitivo por un registro; queda un modo de alertas opcional.
+        -->
+        <main class="kit-demo-simple">
+            <h1>Eventos del ratón</h1>
+            <p>Pulsa, haz doble clic o entra/sal de la caja.</p>
+            <label>
+                <input type="checkbox" id="alertRaton">
+                Usar alert en lugar del log
+            </label>
+            <!-- FLEX: d-flex activa Flexbox; justify-content-* y align-items-* distribuyen los elementos. -->
+            <div
+                id="Caja"
+                class="Caja my-3 d-flex align-items-center justify-content-center text-white rounded"
+                tabindex="0"
+                role="button"
+                aria-label="Caja de prueba"
+            >
+                Zona de prueba
+            </div>
+            <textarea class="form-control" id="logRaton" rows="6" readonly aria-label="Eventos"></textarea>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_raton();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: raton -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: eventos_form | 04. Eventos del formulario y teclado
+        Fuente: EventosFormulario.html
+        Qué practica: focus, blur, change, input, keyup, event.key, Ctrl, submit y preventDefault.
+        JS: iniciarDemo_eventos_form() en validar.js.
+        CSS: busca data-demo="eventos_form" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">04. Eventos del formulario y teclado</h2>
+
+    <section data-demo="eventos_form" id="ejercicio-eventos_form" class="ejercicio">
+        <!--
+            Nota de adaptación: Registro visible en lugar de ventanas emergentes repetitivas; modo alert opcional.
+        -->
+        <main class="kit-demo-simple">
+            <h1>Eventos de formulario</h1>
+            <label>
+                <input type="checkbox" id="alertEvento">
+                Usar alert
+            </label>
+            <form id="form1">
+                <label for="nombre--eventos_form">Nombre completo</label>
+                <input
+                    type="text"
+                    id="nombre--eventos_form"
+                    data-id-original="nombre"
+                    name="nombre"
+                    class="form-control"
+                >
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+            <textarea id="logEventos" class="form-control mt-3" rows="7" readonly aria-label="Registro de eventos"></textarea>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_eventos_form();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: eventos_form -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: contador | 05. Contadores y fecha actual
+        Fuente: PAgina contadora de clics.html
+        Qué practica: Contador de clics, contador mouseover, reinicio, textContent, new Date, getDay, getMonth.
+        JS: iniciarDemo_contador() en validar.js.
+        CSS: busca data-demo="contador" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">05. Contadores y fecha actual</h2>
+
+    <section data-demo="contador" id="ejercicio-contador" class="ejercicio">
+        <!--
+            Nota de adaptación: Se corrigen los días de la semana (domingo es 0) y el elemento Fecha inexistente; se muestran ambos tipos de contador.
+        -->
+        <main class="kit-demo-simple">
+            <h1>Contador de clics y mouseover</h1>
+            <p id="Fecha"></p>
+            <section class="panel-rosa mb-3">
+                <p>Has pulsado el botón <strong id="Contador">0</strong> veces.</p>
+                <button class="btn btn-primary" id="botonContador">Pulsa aquí</button>
+                <button class="btn btn-outline-primary" id="botonReinicio">Reiniciar</button>
+            </section>
+            <section class="panel-rosa">
+                <p>Has pasado por encima <strong id="contadorHover">0</strong> veces.</p>
+                <button class="btn btn-primary" id="botonHoverCont">Pasa el ratón</button>
+                <button class="btn btn-outline-primary" id="reinicioHover">Reiniciar</button>
+            </section>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_contador();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: contador -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: listas | 08. Listas dobles interactivas
+        Fuente: ListasInversas.html
+        Qué practica: Añadir, borrar y mover opciones entre select multiple; Array.from, selectedOptions, appendChild, remove, registro log.
+        JS: iniciarDemo_listas() en validar.js.
+        CSS: busca data-demo="listas" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">08. Listas dobles interactivas</h2>
+
+    <section data-demo="listas" id="ejercicio-listas" class="ejercicio">
+        <h1>Listas</h1>
+        <div class="contenedor">
+            <div class="lista">
+                <div class="agregar">
+                    <input id="inputIzquierda" placeholder="Nuevo elemento" type="text">
+                    <button id="agregarIzquierda">+</button>
+                </div>
+                <select id="listaIzquierda" multiple></select>
+                <button class="borrar" id="borrarIzquierda">-</button>
+            </div>
+            <div class="botonesMover">
+                <button id="moverDerecha">&gt;</button>
+                <button id="moverIzquierda">&lt;</button>
+            </div>
+            <div class="lista">
+                <div class="agregar">
+                    <input id="inputDerecha" placeholder="Nuevo elemento" type="text">
+                    <button id="agregarDerecha">+</button>
+                </div>
+                <select id="listaDerecha" multiple></select>
+                <button class="borrar" id="borrarDerecha">-</button>
+            </div>
+        </div>
+        <div class="panelLog">
+            <h2>Registro de operaciones</h2>
+            <textarea id="log" readonly></textarea>
+        </div>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_listas();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: listas -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: tabla_sucursales | 16. Tabla dinámica de sucursales
+        Fuente: TablasRandom.html
+        Qué practica: Crear tabla desde JS, cabecera, tr/th/td, bucles anidados, 12 meses, input por celda, prompt.
+        JS: iniciarDemo_tabla_sucursales() en validar.js.
+        CSS: busca data-demo="tabla_sucursales" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">16. Tabla dinámica de sucursales</h2>
+
+    <section data-demo="tabla_sucursales" id="ejercicio-tabla_sucursales" class="ejercicio">
+        <!--
+            Nota de adaptación: Se añade entrada numérica para no bloquear al abrir y un botón para probar prompt; límite de 200 filas de ejemplo.
+        -->
+        <main class="kit-demo-simple">
+            <h1>Tabla dinámica de sucursales</h1>
+            <p>12 meses por sucursal. Crea los elementos con JavaScript y modifica sus valores.</p>
+            <!-- FLEX: d-flex activa Flexbox; justify-content-* y align-items-* distribuyen los elementos. -->
+            <div class="d-flex align-items-end flex-wrap gap-2 mb-3">
+                <div>
+                    <label class="form-label" for="nSucursales">Número de sucursales</label>
+                    <input type="number" id="nSucursales" min="0" max="200" value="3" class="form-control">
+                </div>
+                <button type="button" class="btn btn-primary" id="generarTabla">Generar tabla</button>
+                <button type="button" class="btn btn-outline-primary" id="preguntarTabla">Pedir por prompt</button>
+            </div>
+            <p id="avisoTabla" role="status"></p>
+            <!-- TABLA RESPONSIVE: permite desplazamiento horizontal en pantallas estrechas. -->
+            <div class="table-responsive">
+                <table id="TablaSucursales" class="table table-bordered table-sm"></table>
+            </div>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_tabla_sucursales();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: tabla_sucursales -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: panaderia | 17. Panadería: cesta de compra
+        Fuente: index.html
+        Qué practica: Productos y precios, cantidad entera, subtotal, añadir, agrupar repetidos con find, eliminar con check y filter, total y ticket.
+        JS: iniciarDemo_panaderia() en validar.js.
+        CSS: busca data-demo="panaderia" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">17. Panadería: cesta de compra</h2>
+
+    <section data-demo="panaderia" id="ejercicio-panaderia" class="ejercicio">
+        <main class="contenedor">
+            <header class="cabecera-principal">
+                <h1>Panadería ♡</h1>
+            </header>
+            <section class="tienda">
+                <div class="icono-tienda">
+                    <img
+                        alt="Logo kawaii de la panadería"
+                        class="imagen-placeholder"
+                        data-original-src="logo_panaderia.png"
+                        src="imagenes/panaderia_06.svg"
+                    >
+                </div>
+                <div class="datos-tienda">
+                    <p>Calle de la Canela, 12 · Madrid</p>
+                    <p>Teléfono: 91 123 45 67</p>
+                    <p>¡Un poquito de felicidad en cada bocado! ♡</p>
+                </div>
+            </section>
+            <section class="pedidos">
+                <form id="formulario--panaderia" data-id-original="formulario">
+                    <div class="campo producto-campo">
+                        <label for="producto">Producto</label>
+                        <select id="producto" required>
+                            <option value="">- Selecciona un producto -</option>
+                        </select>
+                    </div>
+                    <div class="campo precio-campo">
+                        <label for="precio">Precio</label>
+                        <select disabled id="precio">
+                            <option value="">-</option>
+                        </select>
+                    </div>
+                    <div class="campo cantidad-campo">
+                        <label for="cantidad">Cantidad</label>
+                        <input id="cantidad" min="1" required step="1" type="number" value="1">
+                    </div>
+                    <div class="campo subtotal-campo">
+                        <label>Subtotal</label>
+                        <strong id="subtotalLinea">—</strong>
+                    </div>
+                    <button disabled id="botonAnadir" type="submit">Añadir ♡</button>
+                </form>
+            </section>
+            <section class="cesta">
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio u.</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th>Borrar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lineasPedido">
+                            <tr>
+                                <td class="vacio" colspan="5">Tu cestita está vacía. ¡Añade algo rico! ♡</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="resumen">
+                    <p>Total del pedido: <strong id="totalPedido">0,00 €</strong></p>
+                    <div class="botones">
+                        <button disabled id="botonBorrar" type="button">Borrar seleccionados</button>
+                        <button disabled id="botonTicket" type="button">Imprimir ticket ♡</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>Gracias por elegir nuestra panadería ♡ ¡Que tengas un día muy dulce!</footer>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_panaderia();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: panaderia -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: talleres | 18. Talleres Vives: factura con IVA
+        Fuente: index_8.html
+        Qué practica: NIF/NIE/CIF, captcha, CP y provincia, crear filas dinámicas, IVA 4/10/21, validación decimal coma/punto, redondeo, delegación de eventos y modal resumen.
+        JS: iniciarDemo_talleres() en validar.js.
+        CSS: busca data-demo="talleres" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">18. Talleres Vives: factura con IVA</h2>
+
+    <section data-demo="talleres" id="ejercicio-talleres" class="ejercicio">
+        <!-- GRID: row = fila; g-* controla la separación; col-* reparte 12 columnas según el ancho. -->
+        <main class="py-4 row g-3">
+            <div class="col-3">
+                <img
+                    alt="Logo Talleres Vives"
+                    class="img-fluid imagen-placeholder"
+                    data-original-src="Logo1.png"
+                    src="imagenes/talleres_07.svg"
+                >
+            </div>
+            <!-- FLEX: d-flex activa Flexbox; justify-content-* y align-items-* distribuyen los elementos. -->
+            <div class="col-9 d-flex flex-column gap-3">
+                <p class="h2">Datos del cliente</p>
+                <!--
+                    TARJETA: card agrupa contenido; card-body añade relleno; card-title y card-text organizan el interior.
+                -->
+                <div class="card">
+                    <div class="col-12">
+                        <!-- GRUPO DE CAMPOS: input-group-text añade texto o un icono antes/después del control. -->
+                        <div class="input-group">
+                            <span class="input-group-text">Nombre cliente</span>
+                            <!-- ETIQUETA FLOTANTE: conserva el placeholder y el label con for igual al id. -->
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="nombre--talleres"
+                                    data-id-original="nombre"
+                                    maxlength="100"
+                                    placeholder="nombre"
+                                    required
+                                    type="text"
+                                >
+                                <label for="nombre--talleres">Tu nombre</label>
+                            </div>
+                        </div>
+                        <!-- VALIDACIÓN: el mensaje se muestra al marcar is-invalid o usar was-validated. -->
+                        <div class="invalid-feedback" id="errorNombre--talleres" data-id-original="errorNombre">
+                            El nombre debe tener entre 2 y 100 caracteres.
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Dirección</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="direccion--talleres"
+                                    data-id-original="direccion"
+                                    maxlength="100"
+                                    placeholder="dirección"
+                                    required
+                                    type="text"
+                                >
+                                <label for="direccion--talleres">Tu dirección</label>
+                            </div>
+                        </div>
+                        <div
+                            class="invalid-feedback"
+                            id="errorDireccion--talleres"
+                            data-id-original="errorDireccion"
+                        >
+                            La dirección debe tener entre 2 y 100 caracteres.
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="input-group">
+                            <span class="input-group-text">Codigo postal</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="codigoPostal--talleres"
+                                    data-id-original="codigoPostal"
+                                    inputmode="numeric"
+                                    maxlength="5"
+                                    placeholder="codigo postal"
+                                    required
+                                    type="text"
+                                >
+                                <label for="codigoPostal--talleres">Tu código postal</label>
+                            </div>
+                        </div>
+                        <div
+                            class="invalid-feedback"
+                            id="errorCodigoPostal--talleres"
+                            data-id-original="errorCodigoPostal"
+                        >
+                            Introduce 5 dígitos y un prefijo provincial válido (01-52).
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="input-group">
+                            <span class="input-group-text">Provincia</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="provincia--talleres"
+                                    data-id-original="provincia"
+                                    maxlength="100"
+                                    placeholder="provincia"
+                                    readonly
+                                    type="text"
+                                >
+                                <label for="provincia--talleres"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Ciudad</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="ciudad--talleres"
+                                    data-id-original="ciudad"
+                                    maxlength="100"
+                                    placeholder="ciudad"
+                                    required
+                                    type="text"
+                                >
+                                <label for="ciudad--talleres">Tu ciudad</label>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback" id="errorCiudad--talleres" data-id-original="errorCiudad">
+                            La ciudad debe tener entre 2 y 100 caracteres.
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">CIF / NIF / NIE</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="documento"
+                                    maxlength="100"
+                                    placeholder="documento"
+                                    required
+                                    type="text"
+                                >
+                                <label for="documento">Tu documento</label>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback" id="errorDocumento">
+                            El telefono debe tener empezar por 9, 6 o 7 y tener 9 dígitos.
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Email</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="email--talleres"
+                                    data-id-original="email"
+                                    maxlength="100"
+                                    placeholder="email"
+                                    required
+                                    type="text"
+                                >
+                                <label for="email--talleres">Tu email</label>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback" id="errorEmail--talleres" data-id-original="errorEmail">
+                            El email debe tener un formato de correo electrónico válido.
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Captcha <span id="captcha-aleatorio">: 3+5 </span></span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="captcha"
+                                    maxlength="100"
+                                    placeholder="captcha"
+                                    required
+                                    type="text"
+                                >
+                                <label for="captcha">Tu captcha</label>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback" id="errorCaptcha">
+                            El captcha debe ser correcto, sino eres un robot.
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button class="btn btn-danger" type="button">Enviar</button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_talleres();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: talleres -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: clipboard | 19. Copiar al portapapeles W3Schools
+        Fuente: index_3.html
+        Qué practica: navigator.clipboard.writeText, async/await, selección de texto, try/catch y alternativa Ctrl+C.
+        JS: iniciarDemo_clipboard() en validar.js.
+        CSS: busca data-demo="clipboard" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">19. Copiar al portapapeles W3Schools</h2>
+
+    <section data-demo="clipboard" id="ejercicio-clipboard" class="ejercicio container mt-4">
+        <h2>Ficha cliente</h2>
+        <label for="direccion--clipboard">Dirección:</label>
+        <input
+            class="form-control mb-2"
+            id="direccion--clipboard"
+            data-id-original="direccion"
+            style="max-width: 400px"
+            type="text"
+            value="Calle Mayor, 12, Madrid"
+        >
+        <button class="btn btn-primary" onclick="copiarDireccion()">Copiar dirección</button>
+        <p class="mt-2" id="mensaje"></p>
+        <!-- Copy Text to Clipboard de W3Schools -->
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_clipboard();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: clipboard -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: paises | 20. Países: autocomplete y filtros W3Schools
+        Fuente: index_4.html
+        Qué practica: Autocompletar con flechas/Enter/Escape, CapsLock, filtro de tabla y de lista, indexOf, startsWith.
+        JS: iniciarDemo_paises() en validar.js.
+        CSS: busca data-demo="paises" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">20. Países: autocomplete y filtros W3Schools</h2>
+
+    <section data-demo="paises" id="ejercicio-paises" class="ejercicio container mt-4">
+        <h2>Países</h2>
+        <h4>A. Autocomplete y Caps Lock</h4>
+        <div class="autocomplete">
+            <input autocomplete="off" class="form-control" id="pais" placeholder="Escribe un país" type="text">
+            <div class="autocomplete-items" hidden id="sugerencias"></div>
+        </div>
+        <p id="caps">Bloq Mayús activado</p>
+        <hr>
+        <h4>B. Filter Table</h4>
+        <input
+            class="form-control mb-2"
+            id="filtroTabla"
+            placeholder="Buscar país"
+            style="max-width: 350px"
+            type="text"
+        >
+        <table class="table table-bordered" id="tabla" style="max-width: 350px">
+            <thead>
+                <tr>
+                    <th>País</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla"></tbody>
+        </table>
+        <hr>
+        <h4>C. Filter List</h4>
+        <input
+            class="form-control mb-2"
+            id="filtroLista"
+            placeholder="Buscar país"
+            style="max-width: 350px"
+            type="text"
+        >
+        <ul id="lista"></ul>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_paises();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: paises -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: google_charts | 21. Google Charts: líneas, columnas, área y GeoChart
+        Fuente: index_5.html
+        Qué practica: Gráficas de temperatura, arrayToDataTable, select, mapas de marcadores, callback. Necesita conexión.
+        JS: iniciarDemo_google_charts() en validar.js.
+        CSS: busca data-demo="google_charts" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">21. Google Charts: líneas, columnas, área y GeoChart</h2>
+
+    <section data-demo="google_charts" id="ejercicio-google_charts" class="ejercicio container mt-4">
+        <!--
+            Nota de adaptación: Se conservan los datos del ejercicio; si no carga Google, aparecen los valores de ejemplo y un aviso.
+        -->
+        <h2>Google Charts</h2>
+        <h4>A. Temperaturas durante el día</h4>
+        <div id="lineas" style="width:100%; max-width:600px; height:350px"></div>
+        <div id="barras" style="width:100%; max-width:600px; height:350px"></div>
+        <div id="area" style="width:100%; max-width:600px; height:350px"></div>
+        <hr>
+        <h4>D. Mapa con marcadores y temperaturas</h4>
+        <p>Datos de ejemplo. Pulsa un marcador para ver la ciudad y su temperatura.</p>
+        <div id="mapa--google_charts" data-id-original="mapa" style="width:100%; max-width:700px; height:450px"></div>
+        <p id="valorMapa"></p>
+        <p id="error" style="color:red"></p>
+        <details class="mt-3">
+            <summary>Datos de ejemplo (disponibles sin conexión)</summary>
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Temperatura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>08:00</td>
+                        <td>10 °C</td>
+                    </tr>
+                    <tr>
+                        <td>10:00</td>
+                        <td>15 °C</td>
+                    </tr>
+                    <tr>
+                        <td>12:00</td>
+                        <td>20 °C</td>
+                    </tr>
+                    <tr>
+                        <td>14:00</td>
+                        <td>25 °C</td>
+                    </tr>
+                    <tr>
+                        <td>16:00</td>
+                        <td>23 °C</td>
+                    </tr>
+                    <tr>
+                        <td>18:00</td>
+                        <td>18 °C</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Madrid 12 °C · Barcelona 18 °C · Sevilla 25 °C · Bilbao 9 °C · Valencia 20 °C (datos ficticios).</p>
+        </details>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_google_charts();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: google_charts -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: leaflet | 22. Leaflet: GeoJSON y temperaturas
+        Fuente: index_7.html
+        Qué practica: Fetch JSON, Promise.all, L.geoJSON, estilo por tramos, tooltip, hover, marcadores, click, modo y zoom. Necesita conexión.
+        JS: iniciarDemo_leaflet() en validar.js.
+        CSS: busca data-demo="leaflet" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">22. Leaflet: GeoJSON y temperaturas</h2>
+
+    <section data-demo="leaflet" id="ejercicio-leaflet" class="ejercicio">
+        <!--
+            Nota de adaptación: No se adjuntaron lib/leaflet ni los dos JSON originales. Se usa CDN y geometría de muestra, no límites reales. Se corrige el fs de Node, el id duplicado y la función irA que faltaba.
+        -->
+        <!-- CONTENEDOR: container limita el ancho de forma responsive; container-fluid ocupa todo el ancho. -->
+        <main class="container py-4">
+            <h1>Leaflet · temperaturas</h1>
+            <p>
+                Ejemplo de colorear GeoJSON y añadir marcadores. Los rectángulos y datos son ficticios; no
+                representan límites oficiales. Requiere Internet para Leaflet.
+            </p>
+            <!-- FLEX: d-flex activa Flexbox; justify-content-* y align-items-* distribuyen los elementos. -->
+            <div class="d-flex gap-2 align-items-center mb-3 flex-wrap">
+                <label for="modoMapa">Modo:</label>
+                <!-- SELECT BOOTSTRAP: option contiene value (dato JS) y texto visible. -->
+                <select id="modoMapa" class="form-select w-auto">
+                    <option value="ambos">Ambos</option>
+                    <option value="provincias">Zonas</option>
+                    <option value="marcadores">Marcadores</option>
+                </select>
+                <button class="btn btn-outline-primary" id="resetMapa">Ver todo</button>
+            </div>
+            <div
+                id="mapa--leaflet"
+                data-id-original="mapa"
+                style="height:clamp(380px,62vh,680px);background:#fff0f7"
+            ></div>
+            <p id="datos" role="status">Cargando Leaflet…</p>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Ciudad</th>
+                        <th>Temperatura ficticia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Madrid</td>
+                        <td>12 °C</td>
+                    </tr>
+                    <tr>
+                        <td>Barcelona</td>
+                        <td>18 °C</td>
+                    </tr>
+                    <tr>
+                        <td>Sevilla</td>
+                        <td>25 °C</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_leaflet();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: leaflet -->
+
+    <hr class="separador-ejercicio">
+
+</body>
+</html>

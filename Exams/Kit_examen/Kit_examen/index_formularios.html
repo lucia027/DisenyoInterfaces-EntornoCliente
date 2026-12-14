@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formularios y validaciones | Apuntes de examen</title>
+
+    <!-- CSS rosa y Bootstrap 5.3.6 local: conserva este enlace. -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- defer ejecuta el JS cuando el HTML está disponible. -->
+    <script src="validar.js" defer></script>
+</head>
+<body class="pagina-ejercicios">
+
+    <!--
+        GUÍA PARA COPIAR Y PEGAR EN EL EXAMEN
+        1. Ctrl+F: busca INICIO EJERCICIO o el nombre del apartado.
+        2. Copia el bloque <section data-demo="..."> completo y su script, si existe.
+        3. Conserva los enlaces a styles.css y validar.js del head.
+        4. En validar.js busca la función iniciarDemo_ con el mismo nombre.
+        5. En styles.css busca data-demo="..." para modificar la práctica.
+        6. Conserva id, data-id-original y for juntos (se usan desde JS).
+        7. Las imágenes se guardan en imagenes/; cambia src para usar las tuyas.
+        Las prácticas son independientes: no necesitas copiar esta cabecera.
+    -->
+
+    <header class="cabecera-hoja">
+        <h1>Formularios y validaciones</h1>
+        <p>10 bloques de consulta y prácticas. Copia el código desde VS Code.</p>
+        <!-- Enlaces opcionales a los otros dos archivos. -->
+        <nav class="enlaces-hoja" aria-label="Otros apuntes">
+            <a href="index_javascript.html">JavaScript, eventos, tablas y cálculos</a>
+            <a href="index_diseno.html">Diseño de interfaces, CSS y Bootstrap</a>
+        </nav>
+    </header>
+
+    <!-- ÍNDICE DE BÚSQUEDA: estos títulos son los mismos que los comentarios de cada bloque. -->
+    <!--
+        01. Plantilla rosa lista para el examen | inicio_rapido
+        06. Selects de fecha de nacimiento | nacimiento
+        07. Selects dependientes: comidas | selects
+        09. Formulario básico: validación manual | form_simple
+        10. Formulario Pro | form_pro
+        11. Formulario normalizado completo | form_base
+        12. Registro W3Schools: contraseñas | password
+        13. Óptica: formulario Bootstrap | optica
+        14. Leganés: club de jóvenes | jovenes
+        15. Siempre Activos: registro avanzado Bootstrap | mayores_bootstrap
+    -->
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: inicio_rapido | 01. Plantilla rosa lista para el examen
+        Fuente: Adición de síntesis
+        Qué practica: Base reutilizable: head, Bootstrap offline, grid, formulario, feedback, modal y tabla. Copia el código como punto de partida.
+        JS: iniciarDemo_inicio_rapido() en validar.js.
+        CSS: busca data-demo="inicio_rapido" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">01. Plantilla rosa lista para el examen</h2>
+
+    <section data-demo="inicio_rapido" id="ejercicio-inicio_rapido" class="ejercicio">
+        <!-- Nota de adaptación: Ejemplo adicional creado para reunir el patrón HTML + CSS + JS. -->
+        <!-- CONTENEDOR: container limita el ancho de forma responsive; container-fluid ocupa todo el ancho. -->
+        <main class="container py-4">
+            <header class="cabecera-rosa mb-4">
+                <h1>Mi proyecto de examen ♡</h1>
+                <p class="mb-0">Plantilla genérica: cambia el título, las etiquetas y las reglas del formulario.</p>
+            </header>
+            <!-- NAVBAR RESPONSIVE: navbar-expand-md = menú horizontal desde 768px. -->
+            <!--
+                MENÚ: navbar-expand-* fija desde qué ancho se muestra desplegado; collapse y su id conectan el botón.
+            -->
+            <nav class="navbar navbar-expand-md navbar-rosa rounded mb-4" data-bs-theme="dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#inicio--inicio_rapido">Mi web</a>
+                    <button
+                        type="button"
+                        class="navbar-toggler"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuBase"
+                        aria-controls="menuBase"
+                        aria-expanded="false"
+                        aria-label="Abrir menú"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="menuBase">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#formBase">Formulario</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#tablaBase">Tabla</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <!-- GRID: 12 columnas móvil, 8 + 4 en escritorio. -->
+            <!-- GRID: row = fila; g-* controla la separación; col-* reparte 12 columnas según el ancho. -->
+            <div class="row g-4" id="inicio--inicio_rapido" data-id-original="inicio">
+                <section class="col-12 col-lg-8">
+                    <div class="panel-rosa">
+                        <h2 class="h4">Formulario de ejemplo</h2>
+                        <form id="formBase" class="row g-3" novalidate>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="nombreBase">Nombre</label>
+                                <input
+                                    class="form-control"
+                                    id="nombreBase"
+                                    name="nombre"
+                                    required
+                                    minlength="2"
+                                    maxlength="100"
+                                >
+                                <!-- VALIDACIÓN: el mensaje se muestra al marcar is-invalid o usar was-validated. -->
+                                <div class="invalid-feedback">Nombre: 2 a 100 caracteres.</div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="emailBase">Email</label>
+                                <input class="form-control" type="email" id="emailBase" name="email" required>
+                                <div class="invalid-feedback">Correo válido.</div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="cpBase">Código postal</label>
+                                <input
+                                    class="form-control"
+                                    id="cpBase"
+                                    name="cp"
+                                    inputmode="numeric"
+                                    maxlength="5"
+                                    required
+                                >
+                                <div class="invalid-feedback">CP de 5 dígitos, prefijo 01–52.</div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="provinciaBase">Provincia</label>
+                                <input class="form-control" id="provinciaBase" name="provincia" readonly>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="tipoBase">Tipo</label>
+                                <!-- SELECT BOOTSTRAP: option contiene value (dato JS) y texto visible. -->
+                                <select class="form-select" id="tipoBase" name="tipo" required>
+                                    <option value="">Selecciona...</option>
+                                    <option>Producto</option>
+                                    <option>Servicio</option>
+                                </select>
+                                <div class="invalid-feedback">Elige una opción.</div>
+                            </div>
+                            <div class="col-12">
+                                <fieldset>
+                                    <legend class="h6">Preferencia</legend>
+                                    <!--
+                                        RADIOS / CHECKBOX: form-check-input y form-check-label; los radios del mismo grupo comparten name.
+                                    -->
+                                    <div class="form-check form-check-inline">
+                                        <input
+                                            class="form-check-input"
+                                            type="radio"
+                                            name="preferencia"
+                                            id="radioA"
+                                            value="A"
+                                        >
+                                        <label class="form-check-label" for="radioA">A</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input
+                                            class="form-check-input"
+                                            type="radio"
+                                            name="preferencia"
+                                            id="radioB"
+                                            value="B"
+                                        >
+                                        <label class="form-check-label" for="radioB">B</label>
+                                    </div>
+                                    <div class="invalid-feedback" id="errorRadioBase">Selecciona una preferencia.</div>
+                                </fieldset>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="comentarioBase">Comentarios</label>
+                                <textarea
+                                    class="form-control"
+                                    id="comentarioBase"
+                                    name="comentarios"
+                                    rows="3"
+                                    maxlength="250"
+                                ></textarea>
+                            </div>
+                            <div class="col-12 form-check ms-2">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="condBase"
+                                    name="condiciones"
+                                    required
+                                >
+                                <label class="form-check-label" for="condBase">Acepto las condiciones</label>
+                                <div class="invalid-feedback">Debes aceptar.</div>
+                            </div>
+                            <!--
+                                FLEX: d-flex activa Flexbox; justify-content-* y align-items-* distribuyen los elementos.
+                            -->
+                            <div class="col-12 d-flex gap-2 flex-wrap">
+                                <button type="submit" class="btn btn-primary">Enviar</button>
+                                <button type="reset" class="btn btn-outline-primary">Limpiar</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                <aside class="col-12 col-lg-4">
+                    <div class="panel-rosa h-100">
+                        <h2 class="h5">Clases rápidas</h2>
+                        <p>
+                            <code>container row g-3 col-12 col-md-6</code>
+                        </p>
+                        <p>
+                            <code>form-control form-select form-check</code>
+                        </p>
+                        <p>
+                            <code>btn btn-primary table table-striped</code>
+                        </p>
+                        <p>
+                            <code>d-flex gap-2 rounded shadow-sm</code>
+                        </p>
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary"
+                            data-bs-toggle="tooltip"
+                            title="Tooltip de ejemplo"
+                        >
+                            Pasa el ratón
+                        </button>
+                    </div>
+                </aside>
+                <section class="col-12">
+                    <div class="panel-rosa">
+                        <h2 class="h4">Tabla de resultados</h2>
+                        <!-- TABLA RESPONSIVE: permite desplazamiento horizontal en pantallas estrechas. -->
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="tablaBase">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Email</th>
+                                        <th>Provincia</th>
+                                        <th>Borrar</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <!-- MODAL: el botón data-bs-target debe apuntar al id del modal. Bootstrap gestiona apertura y cierre. -->
+        <div class="modal fade" id="modalBase" tabindex="-1" aria-labelledby="tituloModalBase" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5" id="tituloModalBase">Datos enviados</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body salto-linea" id="resumenBase"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_inicio_rapido();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: inicio_rapido -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: nacimiento | 06. Selects de fecha de nacimiento
+        Fuente: PagNacimiento.html
+        Qué practica: Crear opciones con for, selected, Date, día/mes/año, bisiestos y número de días del mes.
+        JS: iniciarDemo_nacimiento() en validar.js.
+        CSS: busca data-demo="nacimiento" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">06. Selects de fecha de nacimiento</h2>
+
+    <section data-demo="nacimiento" id="ejercicio-nacimiento" class="ejercicio">
+        <!-- Nota de adaptación: Se conserva la lógica de opciones y se añade ajuste de días al mes y año. -->
+        <main class="kit-demo-simple">
+            <h1>Fecha de nacimiento</h1>
+            <p>Los select se rellenan con un bucle. Los días cambian con el mes y el año.</p>
+            <!-- GRID: row = fila; g-* controla la separación; col-* reparte 12 columnas según el ancho. -->
+            <form id="Formulario" class="row g-3">
+                <div class="col-12 col-md-4">
+                    <label for="dia" class="form-label">Día</label>
+                    <!-- SELECT BOOTSTRAP: option contiene value (dato JS) y texto visible. -->
+                    <select name="dia" id="dia" class="form-select"></select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="mes" class="form-label">Mes</label>
+                    <select name="mes" id="mes" class="form-select"></select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="anyo" class="form-label">Año</label>
+                    <select name="anyo" id="anyo" class="form-select"></select>
+                </div>
+            </form>
+            <p class="kit-output mt-3" id="fechaSeleccionada"></p>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_nacimiento();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: nacimiento -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: selects | 07. Selects dependientes: comidas
+        Fuente: ArraysInteractivos.html
+        Qué practica: Objetos anidados, Object.keys, arrays, createElement, opciones dependientes, disabled, change.
+        JS: iniciarDemo_selects() en validar.js.
+        CSS: busca data-demo="selects" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">07. Selects dependientes: comidas</h2>
+
+    <section data-demo="selects" id="ejercicio-selects" class="ejercicio">
+        <main class="kit-demo-simple">
+            <h1>Tipos de comida</h1>
+            <form>
+                <label for="tipoComida">Tipo de comida:</label>
+                <select id="tipoComida"></select>
+                <label for="comida">Comida:</label>
+                <select disabled id="comida"></select>
+                <label for="ingrediente">Ingrediente:</label>
+                <select disabled id="ingrediente"></select>
+            </form>
+            <p id="resultado--selects" data-id-original="resultado"></p>
+        </main>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_selects();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: selects -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: form_simple | 09. Formulario básico: validación manual
+        Fuente: Form.html
+        Qué practica: Obligatorios, longitud, correo, edad, estado civil, checkbox, focus/blur, alert y submit.
+        JS: iniciarDemo_form_simple() en validar.js.
+        CSS: busca data-demo="form_simple" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">09. Formulario básico: validación manual</h2>
+
+    <section data-demo="form_simple" id="ejercicio-form_simple" class="ejercicio">
+        <!--
+            Nota de adaptación: Se evita doble alerta y navegación; se conserva la validación por clases sin borrar otras clases del elemento.
+        -->
+        <form id="formRegistro--form_simple" data-id-original="formRegistro">
+            <ul>
+                <li>
+                    <label for="nombre--form_simple">Nombre:</label>
+                    <input id="nombre--form_simple" data-id-original="nombre" name="nombre" type="text">
+                </li>
+                <li>
+                    <label for="direccion--form_simple">Direccion:</label>
+                    <input id="direccion--form_simple" data-id-original="direccion" name="direccion" type="text">
+                </li>
+                <li>
+                    <label for="email--form_simple">Correo electrónico:</label>
+                    <input id="email--form_simple" data-id-original="email" name="email" type="email">
+                </li>
+                <li>
+                    <label for="edad">Edad:</label>
+                    <input id="edad" name="edad" type="text">
+                </li>
+                <li>
+                    <label for="estadocivil">Estado Civil:</label>
+                    <select id="estadocivil" name="estadocivil">
+                        <option value="">Seleccione...</option>
+                        <option value="soltero">Soltero</option>
+                        <option value="casado">Casado</option>
+                        <option value="divorciado">Divorciado</option>
+                        <option value="viudo">Viudo</option>
+                    </select>
+                </li>
+                <li>
+                    <label>
+                        <input id="acptoCondiciones" type="checkbox" value="Si">
+                        Acepto las condiciones
+                    </label>
+                </li>
+            </ul>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_form_simple();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: form_simple -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: form_pro | 10. Formulario Pro
+        Fuente: Formulario.html
+        Qué practica: Nombre, dirección, teléfono, código postal 01001–52006, provincias, radio, preferente, errores y resumen.
+        JS: iniciarDemo_form_pro() en validar.js.
+        CSS: busca data-demo="form_pro" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">10. Formulario Pro</h2>
+
+    <section data-demo="form_pro" id="ejercicio-form_pro" class="ejercicio">
+        <!--
+            Nota de adaptación: Se usa validarCodigoPostalRango según el enunciado. El archivo Validar.js original no incluía esa función.
+        -->
+        <div id="body--form_pro" data-id-original="body">
+            <h2 id="titulo--form_pro" data-id-original="titulo">REGISTRO DE USUARIO</h2>
+            <form id="formulario--form_pro" data-id-original="formulario">
+                <div>
+                    <label class="linea">Nombre y apellidos</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="nombre--form_pro"
+                        data-id-original="nombre"
+                        maxlength="120"
+                        placeholder="Nombre y apellidos"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorNombre--form_pro" data-id-original="errorNombre">
+                        Nombre obligatorio, entre 2 y 120 caracteres
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Dirección</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="direccion--form_pro"
+                        data-id-original="direccion"
+                        maxlength="120"
+                        placeholder="Dirección"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorDireccion--form_pro" data-id-original="errorDireccion">
+                        Dirección obligatoria, entre 4 y 120 caracteres
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Dirección completa</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="direccionCompleta--form_pro"
+                        data-id-original="direccionCompleta"
+                        maxlength="200"
+                        placeholder="Dirección completa"
+                        type="text"
+                    >
+                    <p
+                        class="obligatorio"
+                        id="errorDireccionCompleta--form_pro"
+                        data-id-original="errorDireccionCompleta"
+                    >
+                        Dirección completa obligatoria, entre 4 y 200 caracteres
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Teléfono</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="telefono--form_pro"
+                        data-id-original="telefono"
+                        maxlength="9"
+                        placeholder="Teléfono"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorTelefono--form_pro" data-id-original="errorTelefono">
+                        El teléfono debe tener 9 dígitos y empezar por 6, 7 o 9
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">CP</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="codigoPostal--form_pro"
+                        data-id-original="codigoPostal"
+                        maxlength="5"
+                        placeholder="Código postal"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorCP--form_pro" data-id-original="errorCP">
+                        Código postal erróneo, 5 dígitos entre 01001 y 52006
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Ciudad</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="ciudad--form_pro"
+                        data-id-original="ciudad"
+                        placeholder="Ciudad"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorCiudad--form_pro" data-id-original="errorCiudad">
+                        No puede quedar vacío
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Provincia</label>
+                    <br>
+                    <select class="cajaList1" id="provincia--form_pro" data-id-original="provincia">
+                        <option selected value="selecciona">- Selecciona provincia -</option>
+                    </select>
+                </div>
+                <div class="noCaja">
+                    <label class="linea">Preferente</label>
+                    <input id="preferente--form_pro" data-id-original="preferente" type="checkbox">
+                    <span id="tooltip--form_pro" data-id-original="tooltip">Accede a una vida mejor</span>
+                </div>
+                <div class="noCaja" id="sexo--form_pro" data-id-original="sexo">
+                    <input id="hombre--form_pro" data-id-original="hombre" name="sexo" type="radio" value="H">
+                    <label class="linea" for="hombre--form_pro">Hombre</label>
+                    <input id="mujer--form_pro" data-id-original="mujer" name="sexo" type="radio" value="M">
+                    <label class="linea" for="mujer--form_pro">Mujer</label>
+                </div>
+                <p class="obligatorio" id="obligatorioSexo--form_pro" data-id-original="obligatorioSexo">
+                    Campo obligatorio
+                </p>
+                <button id="submit--form_pro" data-id-original="submit" type="submit">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_form_pro();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: form_pro -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: form_base | 11. Formulario normalizado completo
+        Fuente: indexFormularioBase.html
+        Qué practica: Usuario, contraseña 8–16 sin regex, repetir contraseña, radio, select multiple, provincia/CP, resumen y errores.
+        JS: iniciarDemo_form_base() en validar.js.
+        CSS: busca data-demo="form_base" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">11. Formulario normalizado completo</h2>
+
+    <section data-demo="form_base" id="ejercicio-form_base" class="ejercicio">
+        <!--
+            Nota de adaptación: Se activa también la comprobación de correspondencia provincia–CP, que estaba definida pero no conectada.
+        -->
+        <div id="body--form_base" data-id-original="body">
+            <h2 id="titulo--form_base" data-id-original="titulo">REGISTRO DE USUARIO</h2>
+            <form id="formulario--form_base" data-id-original="formulario">
+                <div>
+                    <label class="linea">Nombre y apellidos</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="nombre--form_base"
+                        data-id-original="nombre"
+                        maxlength="120"
+                        placeholder="Nombre y apellidos"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorNombre--form_base" data-id-original="errorNombre">
+                        Nombre obligatorio, entre 2 y 120 caracteres
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Direccion</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="direccion--form_base"
+                        data-id-original="direccion"
+                        maxlength="120"
+                        placeholder="Direccion"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorDireccion--form_base" data-id-original="errorDireccion">
+                        Dirección obligatoria, entre 4 y 120 caracteres
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Direccion completa</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="direccionCompleta--form_base"
+                        data-id-original="direccionCompleta"
+                        maxlength="120"
+                        placeholder="Direccion completa"
+                        type="text"
+                    >
+                    <p
+                        class="obligatorio"
+                        id="errorDireccionCompleta--form_base"
+                        data-id-original="errorDireccionCompleta"
+                    >
+                        Máximo 120 caracteres
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Telefono</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="telefono--form_base"
+                        data-id-original="telefono"
+                        maxlength="9"
+                        placeholder="Telefono"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorTelefono--form_base" data-id-original="errorTelefono">
+                        Teléfono de 9 dígitos, debe empezar por 6, 7 o 9
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">CP</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="codigoPostal--form_base"
+                        data-id-original="codigoPostal"
+                        maxlength="5"
+                        placeholder="Codigo postal"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorCP--form_base" data-id-original="errorCP">
+                        Código postal erróneo, formato 00000
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Ciudad</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="ciudad--form_base"
+                        data-id-original="ciudad"
+                        placeholder="Ciudad"
+                        type="text"
+                    >
+                </div>
+                <div>
+                    <label class="linea">Provincia</label>
+                    <br>
+                    <select class="cajaList1" id="provincia--form_base" data-id-original="provincia">
+                        <option selected value="selecciona">- Selecciona provincia -</option>
+                    </select>
+                </div>
+                <div class="noCaja">
+                    <label class="linea">Preferente</label>
+                    <input id="preferente--form_base" data-id-original="preferente" type="checkbox">
+                    <span id="tooltip--form_base" data-id-original="tooltip">Accede a una vida mejor</span>
+                </div>
+                <div class="noCaja" id="sexo--form_base" data-id-original="sexo">
+                    *
+                    <input id="hombre--form_base" data-id-original="hombre" name="sexo" type="radio" value="H">
+                    <label class="linea">Hombre</label>
+                    <input id="mujer--form_base" data-id-original="mujer" name="sexo" type="radio" value="M">
+                    <label class="linea">Mujer</label>
+                </div>
+                <p class="obligatorio" id="obligatorioSexo--form_base" data-id-original="obligatorioSexo">
+                    Campo obligatorio
+                </p>
+                <div>
+                    <label class="linea">Intereses</label>
+                    <br>
+                    <select class="cajaList" id="interes" multiple>
+                        <option value="amor">Amor</option>
+                        <option value="leer">Leer</option>
+                        <option value="deportes">Deportes</option>
+                        <option value="peliculas">Peliculas</option>
+                        <option value="videojuegos">Videojuegos</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="linea">Usuario</label>
+                    <br>
+                    <input
+                        class="caja"
+                        id="usuario--form_base"
+                        data-id-original="usuario"
+                        maxlength="10"
+                        placeholder="Nombre de usuario"
+                        type="text"
+                    >
+                    <p class="obligatorio" id="errorUsuario">Usuario obligatorio, entre 1 y 10 caracteres</p>
+                </div>
+                <div>
+                    <label class="linea">Contraseña</label>
+                    <br>
+                    <input class="caja" id="contrasena" placeholder="Contraseña de usuario" type="password">
+                    <p class="obligatorio" id="errorContrasena">
+                        Entre 8 y 16 caracteres, con mayúscula, minúscula y número
+                    </p>
+                </div>
+                <div>
+                    <label class="linea">Repetir contraseña</label>
+                    <br>
+                    <input class="caja" id="contrasena2" placeholder="Repita contraseña" type="password">
+                    <p class="obligatorio" id="errorRepiteContrasena">Las contraseñas deben coincidir</p>
+                </div>
+                <button id="submit--form_base" data-id-original="submit" type="submit">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_form_base();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: form_base -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: password | 12. Registro W3Schools: contraseñas
+        Fuente: index_2.html
+        Qué practica: Password validation, mayúscula, minúscula, número, mínimo 8, repetir, mostrar/ocultar y reglas verdes/rojas.
+        JS: iniciarDemo_password() en validar.js.
+        CSS: busca data-demo="password" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">12. Registro W3Schools: contraseñas</h2>
+
+    <section data-demo="password" id="ejercicio-password" class="ejercicio container mt-4">
+        <h2>Sign Up Form</h2>
+        <!-- Basado en Form with Icons y Signup Form de W3Schools -->
+        <form id="registro" style="max-width: 500px">
+            <label for="email--password">Email</label>
+            <div class="input-container">
+                <i class="fa fa-envelope icon"></i>
+                <input
+                    class="input-field"
+                    id="email--password"
+                    data-id-original="email"
+                    placeholder="Email"
+                    required
+                    type="email"
+                >
+            </div>
+            <label for="psw">Password</label>
+            <div class="input-container">
+                <i class="fa fa-key icon"></i>
+                <input class="input-field" id="psw" placeholder="Password" required type="password">
+            </div>
+            <label for="repeat">Repeat password</label>
+            <div class="input-container">
+                <i class="fa fa-key icon"></i>
+                <input class="input-field" id="repeat" placeholder="Repeat password" required type="password">
+            </div>
+            <input id="mostrar" type="checkbox">
+            <label for="mostrar">Mostrar contraseñas</label>
+            <br>
+            <br>
+            <button class="btn btn-primary" type="submit">Registrarse</button>
+            <p class="mt-2" id="resultado--password" data-id-original="resultado"></p>
+        </form>
+        <div id="message" style="max-width: 500px">
+            <h4>La contraseña debe tener:</h4>
+            <p class="invalid" id="letter">Una minúscula</p>
+            <p class="invalid" id="capital">Una mayúscula</p>
+            <p class="invalid" id="number">Un número</p>
+            <p class="invalid" id="length">8 caracteres como mínimo</p>
+            <p class="invalid" id="igual">Las contraseñas deben coincidir</p>
+        </div>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_password();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: password -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: optica | 13. Óptica: formulario Bootstrap
+        Fuente: index_6.html
+        Qué practica: Campos floating, input-group, CP y provincia, teléfono opcional, fecha desde mañana, radio, select multiple, tooltip, condiciones y modal.
+        JS: iniciarDemo_optica() en validar.js.
+        CSS: busca data-demo="optica" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">13. Óptica: formulario Bootstrap</h2>
+
+    <section data-demo="optica" id="ejercicio-optica" class="ejercicio">
+        <!-- Menu -->
+        <!-- MENÚ: navbar-expand-* fija desde qué ancho se muestra desplegado; collapse y su id conectan el botón. -->
+        <nav class="navbar navbar-expand-lg bg-dark border-bottom border-body rounded" data-bs-theme="dark">
+            <a class="navbar-brand mx-auto fs-2" href="#"><i class="bi bi-shop"></i>Optica Boops</a>
+        </nav>
+        <!-- CONTENEDOR: container limita el ancho de forma responsive; container-fluid ocupa todo el ancho. -->
+        <main class="container py-4">
+            <p class="fs-3 fw-bold">Solicita información de nuestros servicios:</p>
+            <form id="formulario--optica" data-id-original="formulario" novalidate>
+                <!-- GRID: row = fila; g-* controla la separación; col-* reparte 12 columnas según el ancho. -->
+                <div class="row g-3">
+                    <!-- Nombre (obligatorio, entre 2 y 100 caracteres) -->
+                    <div class="col-12">
+                        <!-- GRUPO DE CAMPOS: input-group-text añade texto o un icono antes/después del control. -->
+                        <div class="input-group">
+                            <span class="input-group-text">Nombre</span>
+                            <!-- ETIQUETA FLOTANTE: conserva el placeholder y el label con for igual al id. -->
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="nombre--optica"
+                                    data-id-original="nombre"
+                                    maxlength="100"
+                                    placeholder="nombre"
+                                    required
+                                    type="text"
+                                >
+                                <label for="nombre--optica">Tu nombre</label>
+                            </div>
+                        </div>
+                        <!-- VALIDACIÓN: el mensaje se muestra al marcar is-invalid o usar was-validated. -->
+                        <div class="invalid-feedback" id="errorNombre--optica" data-id-original="errorNombre">
+                            El nombre debe tener entre 2 y 100 caracteres.
+                        </div>
+                    </div>
+                    <!-- Email (obligatorio, máximo 100 caracteres) -->
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Email</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="email--optica"
+                                    data-id-original="email"
+                                    maxlength="100"
+                                    placeholder="email"
+                                    required
+                                    type="email"
+                                >
+                                <label for="email--optica">Tu email</label>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback" id="errorEmail--optica" data-id-original="errorEmail">
+                            Introduce un email válido de 100 caracteres como máximo.
+                        </div>
+                    </div>
+                    <!-- Teléfono (opcional; si se rellena, debe ser correcto) -->
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Teléfono</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="telefono--optica"
+                                    data-id-original="telefono"
+                                    maxlength="9"
+                                    placeholder="teléfono"
+                                    type="tel"
+                                >
+                                <label for="telefono--optica">Tu teléfono, empezado en 6, 7 o 9</label>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback" id="errorTelefono--optica" data-id-original="errorTelefono">
+                            Debe tener 9 dígitos y empezar por 6, 7 o 9, o dejarse vacío.
+                        </div>
+                    </div>
+                    <!-- Código postal y provincia -->
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Codigo postal</span>
+                            <div class="form-floating">
+                                <input
+                                    class="form-control"
+                                    id="codigoPostal--optica"
+                                    data-id-original="codigoPostal"
+                                    inputmode="numeric"
+                                    maxlength="5"
+                                    placeholder="codigo postal"
+                                    required
+                                    type="text"
+                                >
+                                <label for="codigoPostal--optica">Tu código postal</label>
+                            </div>
+                        </div>
+                        <div
+                            class="invalid-feedback"
+                            id="errorCodigoPostal--optica"
+                            data-id-original="errorCodigoPostal"
+                        >
+                            Introduce 5 dígitos y un prefijo provincial válido (01-52).
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text">Provincia</span>
+                            <input
+                                aria-label="Provincia"
+                                class="form-control"
+                                id="provincia--optica"
+                                data-id-original="provincia"
+                                readonly
+                                type="text"
+                            >
+                        </div>
+                    </div>
+                    <!-- Tipo de producto (obligatorio) -->
+                    <div class="col-12">
+                        <p class="fw-semibold mb-2">Producto sobre el que quieres información:</p>
+                        <!--
+                            RADIOS / CHECKBOX: form-check-input y form-check-label; los radios del mismo grupo comparten name.
+                        -->
+                        <div class="form-check form-check-inline">
+                            <input
+                                class="form-check-input"
+                                id="r1--optica"
+                                data-id-original="r1"
+                                name="isGafas"
+                                type="radio"
+                                value="gafas"
+                            >
+                            <label class="form-check-label" for="r1--optica">Gafas</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input
+                                class="form-check-input"
+                                id="r2--optica"
+                                data-id-original="r2"
+                                name="isGafas"
+                                type="radio"
+                                value="lentes"
+                            >
+                            <label class="form-check-label" for="r2--optica">Lentes de contacto</label>
+                        </div>
+                        <div class="invalid-feedback" id="errorTipo">Selecciona una de las dos opciones.</div>
+                    </div>
+                    <!-- Dolencias: selección múltiple, sin obligación de elegir -->
+                    <div class="col-12">
+                        <label class="form-label" for="dolencias">Dolencias</label>
+                        <!-- SELECT BOOTSTRAP: option contiene value (dato JS) y texto visible. -->
+                        <select class="form-select" id="dolencias" multiple size="4">
+                            <option value="Miopía">Miopía</option>
+                            <option value="Astigmatismo">Astigmatismo</option>
+                            <option value="Ojos cansados">Ojos cansados</option>
+                            <option value="Hipermetropía">Hipermetropía</option>
+                        </select>
+                    </div>
+                    <!-- Fecha desde mañana, con tooltip -->
+                    <div class="col-12">
+                        <label class="form-label" for="fechaDeseada">Fecha deseada *</label>
+                        <input
+                            class="form-control"
+                            data-bs-placement="top"
+                            data-bs-toggle="tooltip"
+                            id="fechaDeseada"
+                            maxlength="10"
+                            placeholder="dd/mm/aaaa"
+                            required
+                            title="Elige una fecha a partir de mañana."
+                            type="text"
+                        >
+                        <div class="invalid-feedback" id="errorFecha--optica" data-id-original="errorFecha">
+                            Introduce una fecha válida (dd/mm/aaaa) a partir de mañana.
+                        </div>
+                    </div>
+                    <!-- Comentarios: máximo 250 caracteres -->
+                    <div class="col-12">
+                        <label class="form-label" for="comentarios">Comentarios</label>
+                        <textarea class="form-control" id="comentarios" maxlength="250" rows="3"></textarea>
+                    </div>
+                    <!-- Aceptación de condiciones -->
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                id="condiciones--optica"
+                                data-id-original="condiciones"
+                                required
+                                type="checkbox"
+                            >
+                            <label class="form-check-label" for="condiciones--optica">
+                                Acepto las <a data-bs-target="#modalCondiciones" data-bs-toggle="modal" href="#modalCondiciones">condiciones</a>.
+                            </label>
+                            <div
+                                class="invalid-feedback"
+                                id="errorCondiciones--optica"
+                                data-id-original="errorCondiciones"
+                            >
+                                Debes aceptar las condiciones.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-dark" type="submit">ENVIAR</button>
+                    </div>
+                </div>
+            </form>
+        </main>
+        <!-- Modal con las condiciones -->
+        <!-- MODAL: el botón data-bs-target debe apuntar al id del modal. Bootstrap gestiona apertura y cierre. -->
+        <div
+            aria-hidden="true"
+            aria-labelledby="tituloCondiciones"
+            class="modal fade"
+            id="modalCondiciones"
+            tabindex="-1"
+        >
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5" id="tituloCondiciones">Condiciones</h2>
+                        <button aria-label="Cerrar" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                    </div>
+                    <div class="modal-body">
+                        Los datos facilitados se utilizarán para atender la solicitud de información sobre los
+                        productos de la óptica.
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal final: muestra los datos introducidos -->
+        <div aria-hidden="true" aria-labelledby="tituloEnviado" class="modal fade" id="modalEnviado" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5" id="tituloEnviado">Datos enviados</h2>
+                        <button aria-label="Cerrar" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-0" id="datosEnviados" style="white-space: pre-line;"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-dark" data-bs-dismiss="modal" type="button">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Reutiliza las funciones del ejercicio anterior. -->
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_optica();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: optica -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: jovenes | 14. Leganés: club de jóvenes
+        Fuente: index_9.html
+        Qué practica: DNI, fecha de nacimiento, subida de JPG/PNG, aficiones con check en select, provincias, validar formulario, botón disabled, reset.
+        JS: iniciarDemo_jovenes() en validar.js.
+        CSS: busca data-demo="jovenes" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">14. Leganés: club de jóvenes</h2>
+
+    <section data-demo="jovenes" id="ejercicio-jovenes" class="ejercicio">
+        <!-- LOGO -->
+        <div id="logo">
+            <img
+                alt="Logo De Jóvenes"
+                class="imagen-placeholder"
+                data-original-src="Logo.png"
+                id="logoImagen"
+                src="imagenes/jovenes_01.svg"
+            >
+            <span>DE JÓVENES</span>
+        </div>
+        <div id="body--jovenes" data-id-original="body">
+            <!-- TÍTULO -->
+            <div id="encabezado">
+                <h1>Leganes</h1>
+                <h2>Únete al club</h2>
+            </div>
+            <!-- FORMULARIO -->
+            <form id="formulario--jovenes" data-id-original="formulario">
+                <!-- NOMBRE -->
+                <div class="grupoCampo" id="grupoNombre">
+                    <label class="linea" for="nombre--jovenes">Nombre</label>
+                    <input
+                        class="caja"
+                        id="nombre--jovenes"
+                        data-id-original="nombre"
+                        maxlength="20"
+                        placeholder="Nombre"
+                        type="text"
+                    >
+                    <p class="error" id="errorNombre--jovenes" data-id-original="errorNombre">
+                        El nombre debe tener entre 2 y 20 caracteres.
+                    </p>
+                </div>
+                <!-- APELLIDOS -->
+                <div class="grupoCampo" id="grupoApellidos">
+                    <label class="linea" for="apellidos--jovenes">Apellidos</label>
+                    <input
+                        class="caja"
+                        id="apellidos--jovenes"
+                        data-id-original="apellidos"
+                        maxlength="30"
+                        placeholder="Apellidos"
+                        type="text"
+                    >
+                    <p class="error" id="errorApellidos">Los apellidos deben tener entre 2 y 30 caracteres.</p>
+                </div>
+                <!-- DNI -->
+                <div class="grupoCampo" id="grupoDni">
+                    <label class="linea" for="dni--jovenes">DNI</label>
+                    <input
+                        class="caja"
+                        id="dni--jovenes"
+                        data-id-original="dni"
+                        maxlength="9"
+                        placeholder="12345678Z"
+                        type="text"
+                    >
+                    <p class="error" id="errorDni">El DNI no es válido.</p>
+                </div>
+                <!-- FECHA DE NACIMIENTO -->
+                <div class="grupoCampo" id="grupoFecha">
+                    <label class="linea" for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input class="caja" id="fechaNacimiento" maxlength="10" placeholder="dd/mm/aaaa" type="text">
+                    <p class="error" id="errorFecha--jovenes" data-id-original="errorFecha">
+                        Introduce una fecha válida con formato dd/mm/aaaa.
+                    </p>
+                </div>
+                <!-- SEXO -->
+                <div class="grupoCampo" id="grupoSexo">
+                    <label class="linea">Sexo</label>
+                    <div id="sexo--jovenes" data-id-original="sexo">
+                        <input
+                            id="hombre--jovenes"
+                            data-id-original="hombre"
+                            name="sexo"
+                            type="radio"
+                            value="Hombre"
+                        >
+                        <label for="hombre--jovenes">Hombre</label>
+                        <input id="mujer--jovenes" data-id-original="mujer" name="sexo" type="radio" value="Mujer">
+                        <label for="mujer--jovenes">Mujer</label>
+                        <input id="noBinario" name="sexo" type="radio" value="No binario">
+                        <label for="noBinario">No binario</label>
+                    </div>
+                    <p class="error" id="errorSexo">Selecciona una opción.</p>
+                </div>
+                <!-- SUBIR DNI -->
+                <div class="grupoCampo" id="grupoArchivo">
+                    <label class="linea" for="archivoDni">Subir DNI</label>
+                    <input accept=".jpg,.jpeg,.png" id="archivoDni" type="file">
+                    <p class="error" id="errorArchivo">Selecciona una imagen JPG o PNG.</p>
+                </div>
+                <!-- AFICIONES -->
+                <div class="grupoCampo" id="grupoAficiones">
+                    <label class="linea" for="aficiones">Aficiones</label>
+                    <select class="cajaSeleccion" id="aficiones">
+                        <option selected value="">Selecciona una afición</option>
+                        <option value="Deporte">Deporte</option>
+                        <option value="Música">Música</option>
+                        <option value="Cine">Cine</option>
+                        <option value="Videojuegos">Videojuegos</option>
+                        <option value="Lectura">Lectura</option>
+                        <option value="Tecnología">Tecnología</option>
+                    </select>
+                    <p class="ayuda">Puedes seleccionar varias.</p>
+                    <p class="error" id="errorAficiones">Selecciona al menos una afición.</p>
+                </div>
+                <!-- CP Y PROVINCIA -->
+                <div id="direccion--jovenes" data-id-original="direccion">
+                    <!-- CÓDIGO POSTAL -->
+                    <div class="grupoCampo" id="grupoCp">
+                        <label class="linea" for="codigoPostal--jovenes">Código postal</label>
+                        <input
+                            class="caja"
+                            id="codigoPostal--jovenes"
+                            data-id-original="codigoPostal"
+                            maxlength="5"
+                            placeholder="28911"
+                            type="text"
+                        >
+                        <p class="error" id="errorCp">Introduce un código postal válido.</p>
+                    </div>
+                    <!-- PROVINCIA -->
+                    <div class="grupoCampo">
+                        <label class="linea" for="provincia--jovenes">Provincia</label>
+                        <input
+                            class="caja"
+                            id="provincia--jovenes"
+                            data-id-original="provincia"
+                            readonly
+                            type="text"
+                        >
+                    </div>
+                </div>
+                <!-- SITUACIÓN LABORAL -->
+                <div class="grupoCampo" id="grupoSituacion">
+                    <label class="linea" for="situacionLaboral">Situación laboral</label>
+                    <select class="cajaSeleccion" id="situacionLaboral">
+                        <option selected value="">Selecciona una opción</option>
+                        <option value="Estudiante">Estudiante</option>
+                        <option value="Trabajando">Trabajando</option>
+                        <option value="Buscando trabajo">Buscando trabajo</option>
+                        <option value="Es complicado">Es complicado</option>
+                    </select>
+                    <p class="error" id="errorSituacion">Selecciona una situación laboral.</p>
+                </div>
+                <!-- CONDICIONES -->
+                <div class="grupoCampo" id="grupoCondiciones">
+                    <input id="condiciones--jovenes" data-id-original="condiciones" type="checkbox">
+                    <label for="condiciones--jovenes">Acepto las condiciones</label>
+                    <p class="error" id="errorCondiciones--jovenes" data-id-original="errorCondiciones">
+                        Debes aceptar las condiciones.
+                    </p>
+                </div>
+                <!-- BOTONES -->
+                <button disabled id="submit--jovenes" data-id-original="submit" type="submit">Inscribirme</button>
+                <button id="borrar" type="button">Borrar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_jovenes();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: jovenes -->
+
+    <hr class="separador-ejercicio">
+
+    <!--
+        ==================================================================
+        INICIO EJERCICIO: mayores_bootstrap | 15. Siempre Activos: registro avanzado Bootstrap
+        Fuente: index_10.html
+        Qué practica: DNI/NIE, edad, IBAN, contraseña fuerte, validación asíncrona simulada, grupos, resumen de errores, setCustomValidity, FormData, modales, toast, carousel, tabs, acordeón.
+        JS: iniciarDemo_mayores_bootstrap() en validar.js.
+        CSS: busca data-demo="mayores_bootstrap" en styles.css.
+        Para copiar: incluye la sección completa y el script de debajo.
+        ==================================================================
+    -->
+
+    <h2 class="titulo-ejercicio">15. Siempre Activos: registro avanzado Bootstrap</h2>
+
+    <section data-demo="mayores_bootstrap" id="ejercicio-mayores_bootstrap" class="ejercicio">
+        <!-- MENÚ: navbar-expand-* fija desde qué ancho se muestra desplegado; collapse y su id conectan el botón. -->
+        <nav
+            class="navbar navbar-expand-lg bg-dark border-bottom border-body rounded"
+            data-bs-theme="dark"
+            id="home--mayores_bootstrap"
+            data-id-original="home"
+        >
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#home--mayores_bootstrap"><i class="bi bi-shop"></i> Siempre Activos</a>
+                <button
+                    aria-controls="menuDemo--mayores_bootstrap"
+                    aria-expanded="false"
+                    aria-label="Abrir menú"
+                    class="navbar-toggler"
+                    data-bs-target="#menuDemo--mayores_bootstrap"
+                    data-bs-toggle="collapse"
+                    type="button"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuDemo--mayores_bootstrap" data-id-original="menuDemo">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a aria-current="page" class="nav-link active" href="#home--mayores_bootstrap">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#saludo--mayores_bootstrap">Saludo del alcalde</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#actividades--mayores_bootstrap">Actividades</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inscripciones--mayores_bootstrap">Inscripciones</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a
+                                aria-expanded="false"
+                                class="nav-link dropdown-toggle"
+                                data-bs-toggle="dropdown"
+                                href="#"
+                                role="button"
+                            >
+                                Categorías
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="#">Informática</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">Móviles</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">Ver todo</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a aria-disabled="true" class="nav-link disabled">Próximamente</a>
+                        </li>
+                    </ul>
+                    <!-- FLEX: d-flex activa Flexbox; justify-content-* y align-items-* distribuyen los elementos. -->
+                    <form class="d-flex" role="search">
+                        <input aria-label="Buscar" class="form-control me-2" placeholder="Buscar" type="search">
+                        <button class="btn btn-outline-light" type="submit">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        <main>
+            <!-- CONTENEDOR: container limita el ancho de forma responsive; container-fluid ocupa todo el ancho. -->
+            <section class="container py-5" id="inicio--mayores_bootstrap" data-id-original="inicio">
+                <h1 class="display-4 text-center mb-4">Siempre Activos ✿</h1>
+                <!-- CARRUSEL: carousel-item contiene cada diapositiva; solo una comienza con active. -->
+                <div class="carousel slide" id="carouselExampleIndicators">
+                    <div class="carousel-indicators">
+                        <button
+                            aria-current="true"
+                            aria-label="Slide 1"
+                            class="active"
+                            data-bs-slide-to="0"
+                            data-bs-target="#carouselExampleIndicators"
+                            type="button"
+                        ></button>
+                        <button
+                            aria-label="Slide 2"
+                            data-bs-slide-to="1"
+                            data-bs-target="#carouselExampleIndicators"
+                            type="button"
+                        ></button>
+                        <button
+                            aria-label="Slide 3"
+                            data-bs-slide-to="2"
+                            data-bs-target="#carouselExampleIndicators"
+                            type="button"
+                        ></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img
+                                alt="Pareja de personas mayores en bicicleta"
+                                class="d-block w-100 imagen-placeholder"
+                                data-original-src="imagenes/carrusel_bicicleta.jpg"
+                                src="imagenes/mayores_bootstrap_02.svg"
+                            >
+                        </div>
+                        <div class="carousel-item">
+                            <img
+                                alt="Personas mayores realizando una actividad"
+                                class="d-block w-100 imagen-placeholder"
+                                data-original-src="imagenes/carrusel_actividad.png"
+                                src="imagenes/mayores_bootstrap_03.svg"
+                            >
+                        </div>
+                        <div class="carousel-item">
+                            <img
+                                alt="Personas mayores durante un paseo"
+                                class="d-block w-100 imagen-placeholder"
+                                data-original-src="imagenes/carrusel_paseo.png"
+                                src="imagenes/mayores_bootstrap_04.svg"
+                            >
+                        </div>
+                    </div>
+                    <button
+                        class="carousel-control-prev"
+                        data-bs-slide="prev"
+                        data-bs-target="#carouselExampleIndicators"
+                        type="button"
+                    >
+                        <span aria-hidden="true" class="carousel-control-prev-icon"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button
+                        class="carousel-control-next"
+                        data-bs-slide="next"
+                        data-bs-target="#carouselExampleIndicators"
+                        type="button"
+                    >
+                        <span aria-hidden="true" class="carousel-control-next-icon"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+                <div class="text-end mt-3">
+                    <a class="btn btn-outline-primary btn-sm" href="#home--mayores_bootstrap">Ir al inicio</a>
+                </div>
+            </section>
+            <section class="container py-5" id="saludo--mayores_bootstrap" data-id-original="saludo">
+                <h2 class="mb-4">Saludo del alcalde</h2>
+                <!-- GRID: row = fila; g-* controla la separación; col-* reparte 12 columnas según el ancho. -->
+                <div class="row g-4">
+                    <div class="col-6 col-md-6 col-lg-6">
+                        <!--
+                            TARJETA: card agrupa contenido; card-body añade relleno; card-title y card-text organizan el interior.
+                        -->
+                        <div class="card h-100 shadow-sm">
+                            <img
+                                alt="Fotografía de D. Antonio González Terol, alcalde citado en el folleto de 2017-2018"
+                                class="card-img-top img-fluid imagen-placeholder"
+                                data-original-src="imagenes/alcalde.jpg"
+                                src="imagenes/mayores_bootstrap_05.svg"
+                            >
+                            <div class="card-body">
+                                <h5 class="card-title">Saludo del alcalde</h5>
+                                <p class="card-text">
+                                    Igual que vuestros nietos, iniciáis el curso con ganas de reencontraros con
+                                    vuestros compañeros, con mucha ilusión por aprender tras el descanso de las
+                                    vacaciones y con nuevas expectativas sobre lo que os deparará el nuevo año En
+                                    realidad lo que estáis haciendo es renovar vuestras vidas con actividades que os
+                                    enriquecen y con nuevos focos de interés que compartís con vuestros conocidos y
+                                    amigos Es lo que ha sido llamado «el envejecimiento activo» que todos (médicos,
+                                    terapeutas y psicólogos) os recomiendan como garantía de salud física y
+                                    psíquica: vivir más intensamente aprovechando cada momento para seguir mejorando
+                                    y aprendiendo Nuestro lema «Siempre Activos» se apoya en esta idea y por eso
+                                    pido vuestra implicación en las distintas actividades de ocio, deportivas y
+                                    formativas que os proponemos Junto a nuestra oferta habitual, fruto de vuestras
+                                    peticiones este curso tenemos novedades como la creación de nuevos grupos de
+                                    conversación en inglés, la ampliación horaria de las actividades de yoga y
+                                    taichi, talleres de decoración, visitas guiadas por Madrid, un taller para
+                                    mejorar los hábitos de sueño o una Escuela de Abuelos, entre otras. Todas las
+                                    actividades son gratuitas y complementarias de las que organiza la Asociación de
+                                    Mayores de Boadilla a través de la subvención que anualmente les concedemos,
+                                    tanto para ellas como para el Abono Transporte de los mayores Para concluir
+                                    quiero solicitar especialmente la participación de todos aquellos que aún no
+                                    están inscritos. Os animo a hacerlo y os aseguro que no os arrepentiréis. ¡Mucho
+                                    ánimo, y a por el nuevo curso!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="container py-5" id="actividades--mayores_bootstrap" data-id-original="actividades">
+                <h2 class="text-center mb-4">Actividades para mayores</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-lg-6">
+                        <!-- TABLA RESPONSIVE: permite desplazamiento horizontal en pantallas estrechas. -->
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-sm align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Taller</th>
+                                        <th scope="col">Días</th>
+                                        <th scope="col">Horario</th>
+                                        <th scope="col">Centro</th>
+                                        <th scope="col">H/sem.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Gimnasia aeróbica 1</td>
+                                        <td>L/X</td>
+                                        <td>9:00–10:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gimnasia aeróbica 2</td>
+                                        <td>L/X</td>
+                                        <td>10:00–11:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gimnasia mantenimiento 1</td>
+                                        <td>L/X</td>
+                                        <td>11:00–12:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Creación audiovisual</td>
+                                        <td>V</td>
+                                        <td>11:00–12:00</td>
+                                        <td>Centro Empresas</td>
+                                        <td class="text-center">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Informática básica</td>
+                                        <td>V</td>
+                                        <td>9:00–10:00</td>
+                                        <td>Centro Empresas</td>
+                                        <td class="text-center">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Informática media</td>
+                                        <td>V</td>
+                                        <td>10:00–11:00</td>
+                                        <td>Centro Empresas</td>
+                                        <td class="text-center">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Estimulación cognitiva 1</td>
+                                        <td>L/M/J</td>
+                                        <td>10:00–11:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dinámica ocupacional 1</td>
+                                        <td>M/J</td>
+                                        <td>12:00–13:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-sm align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Taller</th>
+                                        <th scope="col">Días</th>
+                                        <th scope="col">Horario</th>
+                                        <th scope="col">Centro</th>
+                                        <th scope="col">H/sem.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Baile 3 (individual)</td>
+                                        <td>L</td>
+                                        <td>19:00–20:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Baile 4 (individual)</td>
+                                        <td>M</td>
+                                        <td>17:00–18:00</td>
+                                        <td>Gutiérrez Soto</td>
+                                        <td class="text-center">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Teatro</td>
+                                        <td>M</td>
+                                        <td>11:15–13:15</td>
+                                        <td>Centro Formación</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Coro polifónico 1</td>
+                                        <td>L</td>
+                                        <td>17:00–19:00</td>
+                                        <td>Gutiérrez Soto</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Guitarra 1</td>
+                                        <td>J</td>
+                                        <td>17:00–18:30</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">1,5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Yoga 1</td>
+                                        <td>M/J</td>
+                                        <td>9:00–10:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Yoga 4</td>
+                                        <td>M/J</td>
+                                        <td>10:00–11:00</td>
+                                        <td>Gutiérrez Soto</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Taichi 1</td>
+                                        <td>M/J</td>
+                                        <td>9:00–10:00</td>
+                                        <td>María de Vera</td>
+                                        <td class="text-center">2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="container py-5" id="pruebas">
+                <h2 class="mb-4">Pruebas de componentes de Bootstrap</h2>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button class="btn btn-primary" type="button">Primary</button>
+                    <button class="btn btn-success" type="button"><i class="bi bi-check-lg"></i> Guardar</button>
+                    <button class="btn btn-outline-danger" type="button">Outline</button>
+                    <button class="btn btn-secondary btn-sm" type="button">Pequeño</button>
+                    <button class="btn btn-dark btn-lg" type="button">Grande</button>
+                    <a class="btn btn-link" href="https://www.google.com" target="_blank">Enlace</a>
+                    <button class="btn btn-primary" disabled type="button">Deshabilitado</button>
+                    <button class="btn btn-primary" disabled type="button">
+                        <span aria-hidden="true" class="spinner-border spinner-border-sm"></span> Cargando…
+                    </button>
+                    <p>
+                        Mensajes
+                        <span class="badge text-bg-primary">4</span>
+                        <button class="btn btn-outline-secondary position-relative ms-3" type="button">
+                            Avisos <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">infinito</span>
+                        </button>
+                    </p>
+                    <p>""</p>
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando…</span>
+                    </div>
+                    <div class="spinner-grow text-success" role="status">
+                        <span class="visually-hidden">Cargando…</span>
+                    </div>
+                </div>
+                <h3 class="h5 mt-4 mb-3">Pestañas con contenido</h3>
+                <ul
+                    class="nav nav-tabs"
+                    id="pestanasDemo--mayores_bootstrap"
+                    data-id-original="pestanasDemo"
+                    role="tablist"
+                >
+                    <li class="nav-item" role="presentation">
+                        <button
+                            class="nav-link active"
+                            data-bs-target="#tab-desc--mayores_bootstrap"
+                            data-bs-toggle="tab"
+                            role="tab"
+                            type="button"
+                        >
+                            a
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button
+                            class="nav-link"
+                            data-bs-target="#tab-specs--mayores_bootstrap"
+                            data-bs-toggle="tab"
+                            role="tab"
+                            type="button"
+                        >
+                            b
+                        </button>
+                    </li>
+                </ul>
+                <div class="tab-content border border-top-0 rounded-bottom p-3 mb-3">
+                    <div
+                        class="tab-pane fade show active"
+                        id="tab-desc--mayores_bootstrap"
+                        data-id-original="tab-desc"
+                        role="tabpanel"
+                    >
+                        a
+                    </div>
+                    <div
+                        class="tab-pane fade"
+                        id="tab-specs--mayores_bootstrap"
+                        data-id-original="tab-specs"
+                        role="tabpanel"
+                    >
+                        b
+                    </div>
+                </div>
+                <h3 class="h5 mt-4 mb-3">Paginación</h3>
+                <nav aria-label="Paginación de resultados">
+                    <ul class="pagination justify-content-center mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link">«</a>
+                        </li>
+                        <li aria-current="page" class="page-item active">
+                            <a class="page-link" href="#">1</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">2</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">3</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">»</a>
+                        </li>
+                    </ul>
+                </nav>
+                <h3 class="h5 mt-4 mb-3">Modales, tooltip, popover y toast</h3>
+                <div class="d-flex flex-wrap gap-2">
+                    <button
+                        class="btn btn-danger"
+                        data-bs-target="#modalBorrar--mayores_bootstrap"
+                        data-bs-toggle="modal"
+                        type="button"
+                    >
+                        <i class="bi bi-trash"></i> Borrar registro
+                    </button>
+                    <button
+                        class="btn btn-outline-secondary"
+                        data-bs-placement="top"
+                        data-bs-title="¡Soy un tooltip!"
+                        data-bs-toggle="tooltip"
+                        type="button"
+                    >
+                        Pasa el ratón
+                    </button>
+                    <button
+                        class="btn btn-outline-secondary"
+                        data-bs-content="Contenido más largo que un tooltip. Se abre al hacer clic."
+                        data-bs-title="Popover"
+                        data-bs-toggle="popover"
+                        type="button"
+                    >
+                        Haz clic (popover)
+                    </button>
+                    <button class="btn btn-outline-secondary" id="botonHover" type="button">Pasa el ratón</button>
+                </div>
+                <!--
+                    MODAL: el botón data-bs-target debe apuntar al id del modal. Bootstrap gestiona apertura y cierre.
+                -->
+                <div
+                    aria-hidden="true"
+                    aria-labelledby="modalBorrarTitulo--mayores_bootstrap"
+                    class="modal fade"
+                    id="modalBorrar--mayores_bootstrap"
+                    data-id-original="modalBorrar"
+                    tabindex="-1"
+                >
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1
+                                    class="modal-title fs-5"
+                                    id="modalBorrarTitulo--mayores_bootstrap"
+                                    data-id-original="modalBorrarTitulo"
+                                >
+                                    <i class="bi bi-exclamation-octagon text-danger"></i> ¿Borrar el registro?
+                                </h1>
+                                <button
+                                    aria-label="Cerrar"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    type="button"
+                                ></button>
+                            </div>
+                            <div class="modal-body">Esta acción no se puede deshacer.</div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+                                    Cancelar
+                                </button>
+                                <button
+                                    class="btn btn-danger"
+                                    id="btnConfirmarBorrado--mayores_bootstrap"
+                                    data-id-original="btnConfirmarBorrado"
+                                    type="button"
+                                >
+                                    Sí, borrar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                    <div
+                        aria-atomic="true"
+                        aria-live="polite"
+                        class="toast"
+                        id="toastBorrado--mayores_bootstrap"
+                        data-id-original="toastBorrado"
+                        role="status"
+                    >
+                        <div class="toast-header">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <strong class="me-auto">Sistema</strong>
+                            <small>ahora</small>
+                            <button aria-label="Cerrar" class="btn-close" data-bs-dismiss="toast" type="button"></button>
+                        </div>
+                        <div class="toast-body">Registro borrado correctamente.</div>
+                    </div>
+                </div>
+                <div
+                    aria-hidden="true"
+                    aria-labelledby="modalHoverTitulo"
+                    class="modal fade"
+                    id="modalHover"
+                    tabindex="-1"
+                >
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="modalHoverTitulo">
+                                    <i class="bi bi-exclamation-octagon text-danger"></i> ¿Borrar el registro?
+                                </h1>
+                                <button
+                                    aria-label="Cerrar"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    type="button"
+                                ></button>
+                            </div>
+                            <div class="modal-body">Esta acción no se puede deshacer.</div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+                                    Cancelar
+                                </button>
+                                <button class="btn btn-danger" data-bs-dismiss="modal" type="button">Sí, borrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="h5 mt-4 mb-3">Acordeón y panel collapse</h3>
+                <!-- ACORDEÓN: cada botón apunta mediante data-bs-target al id de su panel collapse. -->
+                <div class="accordion mb-3" id="faq--mayores_bootstrap" data-id-original="faq">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button
+                                aria-controls="faq1--mayores_bootstrap"
+                                aria-expanded="true"
+                                class="accordion-button"
+                                data-bs-target="#faq1--mayores_bootstrap"
+                                data-bs-toggle="collapse"
+                                type="button"
+                            >
+                                ¿Necesito saber CSS para usar Bootstrap?
+                            </button>
+                        </h2>
+                        <div
+                            class="accordion-collapse collapse show"
+                            data-bs-parent="#faq--mayores_bootstrap"
+                            id="faq1--mayores_bootstrap"
+                            data-id-original="faq1"
+                        >
+                            <div class="accordion-body">
+                                No para empezar, pero sí para personalizarlo y entender lo que hace cada clase.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button
+                                aria-controls="faq2--mayores_bootstrap"
+                                aria-expanded="false"
+                                class="accordion-button collapsed"
+                                data-bs-target="#faq2--mayores_bootstrap"
+                                data-bs-toggle="collapse"
+                                type="button"
+                            >
+                                ¿Funciona sin jQuery?
+                            </button>
+                        </h2>
+                        <div
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faq--mayores_bootstrap"
+                            id="faq2--mayores_bootstrap"
+                            data-id-original="faq2"
+                        >
+                            <div class="accordion-body">Sí. Desde Bootstrap 5 todo el JavaScript es nativo.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button
+                        aria-controls="masInfo--mayores_bootstrap"
+                        aria-expanded="false"
+                        class="btn btn-outline-primary"
+                        data-bs-target="#masInfo--mayores_bootstrap"
+                        data-bs-toggle="collapse"
+                        type="button"
+                    >
+                        Mostrar más información
+                    </button>
+                    <button
+                        aria-controls="panelFiltros--mayores_bootstrap"
+                        class="btn btn-outline-dark"
+                        data-bs-target="#panelFiltros--mayores_bootstrap"
+                        data-bs-toggle="offcanvas"
+                        type="button"
+                    >
+                        <i class="bi bi-funnel"></i> Filtros
+                    </button>
+                </div>
+                <div class="collapse mt-2" id="masInfo--mayores_bootstrap" data-id-original="masInfo">
+                    <div class="card card-body">Contenido oculto que aparece al pulsar el botón.</div>
+                </div>
+                <div
+                    aria-labelledby="panelFiltrosTitulo--mayores_bootstrap"
+                    class="offcanvas offcanvas-end"
+                    id="panelFiltros--mayores_bootstrap"
+                    data-id-original="panelFiltros"
+                    tabindex="-1"
+                >
+                    <div class="offcanvas-header">
+                        <h5
+                            class="offcanvas-title"
+                            id="panelFiltrosTitulo--mayores_bootstrap"
+                            data-id-original="panelFiltrosTitulo"
+                        >
+                            Filtros
+                        </h5>
+                        <button aria-label="Cerrar" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        Aquí irían los filtros de búsqueda, un menú de navegación en móvil, un carrito…
+                    </div>
+                </div>
+                <div class="text-end mt-3">
+                    <a class="btn btn-outline-primary btn-sm" href="#home--mayores_bootstrap">Ir al inicio</a>
+                </div>
+            </section>
+        </main>
+        <footer
+            class="bg-body-tertiary py-5"
+            id="inscripciones--mayores_bootstrap"
+            data-id-original="inscripciones"
+        >
+            <div class="container">
+                <h2 class="text-center mb-4">Inscripción ✿</h2>
+                <form
+                    class="col-12 col-md-8 col-lg-6 mx-auto"
+                    id="formulario--mayores_bootstrap"
+                    data-id-original="formulario"
+                >
+                    <div class="mb-3">
+                        <label class="form-label" for="inscripcion_nombre">Nombre</label>
+                        <input class="form-control" id="inscripcion_nombre" placeholder="Nombre" type="text">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="inscripcion_apellidos">Apellidos</label>
+                        <input class="form-control" id="inscripcion_apellidos" placeholder="Apellidos" type="text">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="inscripcion_telefono">Teléfono</label>
+                        <input class="form-control" id="inscripcion_telefono" placeholder="Teléfono" type="tel">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="correo">Correo electrónico</label>
+                        <input class="form-control" id="correo" placeholder="nombre@ejemplo.es" type="email">
+                    </div>
+                    <button
+                        class="btn btn-primary"
+                        id="submit--mayores_bootstrap"
+                        data-id-original="submit"
+                        type="button"
+                    >
+                        Enviar ♡
+                    </button>
+                </form>
+                <div class="text-end mt-4">
+                    <a class="btn btn-outline-primary btn-sm" href="#home--mayores_bootstrap">Ir al inicio</a>
+                </div>
+            </div>
+        </footer>
+        <form>
+            <div class="mb-3">
+                <label class="form-label" for="f16email--mayores_bootstrap">Correo electrónico</label>
+                <input
+                    aria-describedby="f16emailAyuda--mayores_bootstrap"
+                    class="form-control"
+                    id="f16email--mayores_bootstrap"
+                    data-id-original="f16email"
+                    placeholder="nombre@ejemplo.es"
+                    type="email"
+                >
+                <div class="form-text" id="f16emailAyuda--mayores_bootstrap" data-id-original="f16emailAyuda">
+                    Nunca compartiremos tu correo.
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="f16pass--mayores_bootstrap">Contraseña</label>
+                    <input
+                        class="form-control"
+                        id="f16pass--mayores_bootstrap"
+                        data-id-original="f16pass"
+                        type="password"
+                    >
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="f16ciclo--mayores_bootstrap">Ciclo formativo</label>
+                    <!-- SELECT BOOTSTRAP: option contiene value (dato JS) y texto visible. -->
+                    <select class="form-select" id="f16ciclo--mayores_bootstrap" data-id-original="f16ciclo">
+                        <option disabled selected value="">Elige…</option>
+                        <option>DAW</option>
+                        <option>DAM</option>
+                        <option>ASIR</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="f16coment--mayores_bootstrap">Comentarios</label>
+                <textarea
+                    class="form-control"
+                    id="f16coment--mayores_bootstrap"
+                    data-id-original="f16coment"
+                    rows="3"
+                ></textarea>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="f16archivo--mayores_bootstrap">Adjuntar archivo</label>
+                    <input
+                        accept=".pdf,.jpg,.png"
+                        class="form-control"
+                        id="f16archivo--mayores_bootstrap"
+                        data-id-original="f16archivo"
+                        multiple
+                        type="file"
+                    >
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="f16rango--mayores_bootstrap">Nivel de experiencia</label>
+                    <input
+                        class="form-range"
+                        id="f16rango--mayores_bootstrap"
+                        data-id-original="f16rango"
+                        max="10"
+                        min="0"
+                        step="1"
+                        type="range"
+                    >
+                </div>
+            </div>
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <input class="form-control form-control-sm" placeholder=".form-control-sm" type="text">
+                </div>
+                <div class="col-md-4">
+                    <input class="form-control" readonly type="text" value="Solo lectura">
+                </div>
+                <div class="col-md-4">
+                    <input
+                        class="form-control form-control-lg"
+                        disabled
+                        placeholder="Deshabilitado (lg)"
+                        type="text"
+                    >
+                </div>
+                <div class="col-md-6">
+                    <input
+                        class="form-control-plaintext"
+                        readonly
+                        type="text"
+                        value="form-control-plaintext: parece texto"
+                    >
+                </div>
+                <div class="col-md-6 d-flex align-items-center gap-2">
+                    <label class="form-label mb-0" for="f16color--mayores_bootstrap">Color:</label>
+                    <input
+                        class="form-control form-control-color"
+                        id="f16color--mayores_bootstrap"
+                        data-id-original="f16color"
+                        type="color"
+                        value="#7952b3"
+                    >
+                </div>
+            </div>
+        </form>
+        <form class="iconos-x" id="formRegistro--mayores_bootstrap" data-id-original="formRegistro" novalidate>
+            <!-- Capa 1: resumen de errores (oculto hasta que se envía con errores) -->
+            <!-- AVISO: alert-* define el tipo; alert-dismissible permite cerrarlo. -->
+            <div
+                class="alert alert-danger d-none"
+                id="resumenErrores--mayores_bootstrap"
+                data-id-original="resumenErrores"
+                role="alert"
+                tabindex="-1"
+            >
+                <h6 class="alert-heading">
+                    <i class="bi bi-x-octagon-fill"></i>
+                    <span id="resumenTitulo--mayores_bootstrap" data-id-original="resumenTitulo">
+                        Revisa los campos marcados
+                    </span>
+                </h6>
+                <ul class="mb-0 small" id="listaErrores--mayores_bootstrap" data-id-original="listaErrores"></ul>
+            </div>
+            <!-- ===== 1. Datos personales ===== -->
+            <fieldset class="mb-4">
+                <legend class="fs-6 fw-bold text-primary border-bottom pb-1 mb-3">
+                    <i class="bi bi-person"></i> 1. Datos personales
+                </legend>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <!-- ETIQUETA FLOTANTE: conserva el placeholder y el label con for igual al id. -->
+                        <div class="form-floating">
+                            <input
+                                autocomplete="given-name"
+                                class="form-control"
+                                data-nombre="Nombre"
+                                data-patron="Solo letras, espacios, apóstrofo y guion"
+                                id="nombre--mayores_bootstrap"
+                                data-id-original="nombre"
+                                maxlength="40"
+                                minlength="2"
+                                name="nombre"
+                                pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ&#x27; \-]+"
+                                placeholder="Nombre"
+                                required
+                                type="text"
+                            >
+                            <label for="nombre--mayores_bootstrap">Nombre *</label>
+                            <!-- VALIDACIÓN: el mensaje se muestra al marcar is-invalid o usar was-validated. -->
+                            <div
+                                class="invalid-feedback"
+                                id="nombre-error--mayores_bootstrap"
+                                data-id-original="nombre-error"
+                            ></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input
+                                autocomplete="family-name"
+                                class="form-control"
+                                data-nombre="Apellidos"
+                                data-patron="Solo letras, espacios, apóstrofo y guion"
+                                id="apellidos--mayores_bootstrap"
+                                data-id-original="apellidos"
+                                maxlength="60"
+                                minlength="2"
+                                name="apellidos"
+                                pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ&#x27; \-]+"
+                                placeholder="Apellidos"
+                                required
+                                type="text"
+                            >
+                            <label for="apellidos--mayores_bootstrap">Apellidos *</label>
+                            <div
+                                class="invalid-feedback"
+                                id="apellidos-error--mayores_bootstrap"
+                                data-id-original="apellidos-error"
+                            ></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input
+                                class="form-control text-uppercase"
+                                data-nombre="DNI/NIE"
+                                id="dni--mayores_bootstrap"
+                                data-id-original="dni"
+                                maxlength="9"
+                                name="dni"
+                                placeholder="DNI"
+                                required
+                                type="text"
+                            >
+                            <label for="dni--mayores_bootstrap">DNI / NIE *</label>
+                            <div
+                                class="invalid-feedback"
+                                id="dni-error--mayores_bootstrap"
+                                data-id-original="dni-error"
+                            ></div>
+                            <div class="valid-feedback" id="dni-ok--mayores_bootstrap" data-id-original="dni-ok"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input
+                                class="form-control"
+                                data-nombre="Fecha de nacimiento"
+                                id="fnac--mayores_bootstrap"
+                                data-id-original="fnac"
+                                name="fnac"
+                                placeholder="Fecha"
+                                required
+                                type="date"
+                            >
+                            <label for="fnac--mayores_bootstrap">Fecha de nacimiento *</label>
+                            <div
+                                class="invalid-feedback"
+                                id="fnac-error--mayores_bootstrap"
+                                data-id-original="fnac-error"
+                            ></div>
+                            <div class="valid-feedback" id="fnac-ok--mayores_bootstrap" data-id-original="fnac-ok"></div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <!-- ===== 2. Contacto ===== -->
+            <fieldset class="mb-4">
+                <legend class="fs-6 fw-bold text-primary border-bottom pb-1 mb-3">
+                    <i class="bi bi-envelope"></i> 2. Contacto
+                </legend>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="email--mayores_bootstrap">Email *</label>
+                        <!-- GRUPO DE CAMPOS: input-group-text añade texto o un icono antes/después del control. -->
+                        <div class="input-group has-validation">
+                            <span class="input-group-text">
+                                <i class="bi bi-at"></i>
+                            </span>
+                            <input
+                                autocomplete="email"
+                                class="form-control"
+                                data-nombre="Email"
+                                data-patron="Falta el dominio (ej. nombre@dominio.es)"
+                                id="email--mayores_bootstrap"
+                                data-id-original="email"
+                                name="email"
+                                pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}"
+                                placeholder="nombre@dominio.es"
+                                required
+                                type="email"
+                            >
+                            <div
+                                class="invalid-feedback"
+                                id="email-error--mayores_bootstrap"
+                                data-id-original="email-error"
+                            ></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="telefono--mayores_bootstrap">Teléfono móvil</label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text">+34</span>
+                            <input
+                                autocomplete="tel-national"
+                                class="form-control"
+                                data-nombre="Teléfono"
+                                data-patron="Debe tener 9 cifras y empezar por 6 o 7"
+                                id="telefono--mayores_bootstrap"
+                                data-id-original="telefono"
+                                inputmode="numeric"
+                                maxlength="9"
+                                name="telefono"
+                                pattern="[67][0-9]{8}"
+                                placeholder="600123456"
+                                type="tel"
+                            >
+                            <div
+                                class="invalid-feedback"
+                                id="telefono-error--mayores_bootstrap"
+                                data-id-original="telefono-error"
+                            ></div>
+                        </div>
+                        <div class="form-text">Opcional.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="cp--mayores_bootstrap">Código postal *</label>
+                        <input
+                            autocomplete="postal-code"
+                            class="form-control"
+                            data-nombre="Código postal"
+                            data-patron="Debe tener 5 cifras"
+                            id="cp--mayores_bootstrap"
+                            data-id-original="cp"
+                            inputmode="numeric"
+                            maxlength="5"
+                            name="cp"
+                            pattern="[0-9]{5}"
+                            placeholder="28911"
+                            required
+                            type="text"
+                        >
+                        <div class="invalid-feedback" id="cp-error--mayores_bootstrap" data-id-original="cp-error"></div>
+                        <div class="valid-feedback" id="cp-ok--mayores_bootstrap" data-id-original="cp-ok"></div>
+                    </div>
+                </div>
+            </fieldset>
+            <!-- ===== 3. Cuenta ===== -->
+            <fieldset class="mb-4">
+                <legend class="fs-6 fw-bold text-primary border-bottom pb-1 mb-3">
+                    <i class="bi bi-key"></i> 3. Cuenta de acceso
+                </legend>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="usuario--mayores_bootstrap">Nombre de usuario *</label>
+                        <div class="input-group has-validation">
+                            <span
+                                class="input-group-text"
+                                id="usuario-estado--mayores_bootstrap"
+                                data-id-original="usuario-estado"
+                                style="width:2.6rem"
+                            >
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input
+                                autocomplete="username"
+                                class="form-control"
+                                data-nombre="Usuario"
+                                data-patron="Solo minúsculas, números y guion bajo"
+                                id="usuario--mayores_bootstrap"
+                                data-id-original="usuario"
+                                maxlength="20"
+                                minlength="4"
+                                name="usuario"
+                                pattern="[a-z0-9_]+"
+                                required
+                                type="text"
+                            >
+                            <div
+                                class="invalid-feedback"
+                                id="usuario-error--mayores_bootstrap"
+                                data-id-original="usuario-error"
+                            ></div>
+                            <div
+                                class="valid-feedback"
+                                id="usuario-ok--mayores_bootstrap"
+                                data-id-original="usuario-ok"
+                            ></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 d-none d-md-block"></div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="password--mayores_bootstrap">Contraseña *</label>
+                        <div class="input-group has-validation">
+                            <input
+                                autocomplete="new-password"
+                                class="form-control"
+                                data-nombre="Contraseña"
+                                id="password--mayores_bootstrap"
+                                data-id-original="password"
+                                name="password"
+                                required
+                                type="password"
+                            >
+                            <button
+                                aria-label="Mostrar contraseña"
+                                class="btn btn-outline-secondary"
+                                id="verPassword--mayores_bootstrap"
+                                data-id-original="verPassword"
+                                type="button"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <div
+                                class="invalid-feedback"
+                                id="password-error--mayores_bootstrap"
+                                data-id-original="password-error"
+                            ></div>
+                        </div>
+                        <!-- Medidor de fortaleza -->
+                        <div
+                            aria-label="Fortaleza de la contraseña"
+                            class="progress mt-2"
+                            role="progressbar"
+                            style="height: 6px;"
+                        >
+                            <div
+                                class="progress-bar"
+                                id="fuerzaBarra--mayores_bootstrap"
+                                data-id-original="fuerzaBarra"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                        <div class="form-text" id="fuerzaTexto--mayores_bootstrap" data-id-original="fuerzaTexto">
+                            Fortaleza: —
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="password2--mayores_bootstrap">Repetir contraseña *</label>
+                        <input
+                            autocomplete="new-password"
+                            class="form-control"
+                            data-nombre="Repetir contraseña"
+                            id="password2--mayores_bootstrap"
+                            data-id-original="password2"
+                            name="password2"
+                            required
+                            type="password"
+                        >
+                        <div
+                            class="invalid-feedback"
+                            id="password2-error--mayores_bootstrap"
+                            data-id-original="password2-error"
+                        ></div>
+                        <div class="valid-feedback">Las contraseñas coinciden.</div>
+                    </div>
+                    <div class="col-12">
+                        <!-- Lista de requisitos con iconos que cambian en vivo -->
+                        <ul
+                            class="list-unstyled small row row-cols-2 row-cols-md-5 g-1 mb-0"
+                            id="reglasPassword--mayores_bootstrap"
+                            data-id-original="reglasPassword"
+                        >
+                            <li class="col" data-regla="longitud">
+                                <i class="bi bi-x-circle-fill text-danger"></i> 8+ caracteres
+                            </li>
+                            <li class="col" data-regla="mayuscula">
+                                <i class="bi bi-x-circle-fill text-danger"></i> Una mayúscula
+                            </li>
+                            <li class="col" data-regla="minuscula">
+                                <i class="bi bi-x-circle-fill text-danger"></i> Una minúscula
+                            </li>
+                            <li class="col" data-regla="numero">
+                                <i class="bi bi-x-circle-fill text-danger"></i> Un número
+                            </li>
+                            <li class="col" data-regla="simbolo">
+                                <i class="bi bi-dash-circle text-body-secondary"></i> Un símbolo (extra)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </fieldset>
+            <!-- ===== 4. Datos bancarios ===== -->
+            <fieldset class="mb-4">
+                <legend class="fs-6 fw-bold text-primary border-bottom pb-1 mb-3">
+                    <i class="bi bi-bank"></i> 4. Domiciliación
+                </legend>
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label" for="iban--mayores_bootstrap">IBAN *</label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text">
+                                <i class="bi bi-credit-card-2-front"></i>
+                            </span>
+                            <input
+                                class="form-control text-uppercase font-monospace"
+                                data-nombre="IBAN"
+                                id="iban--mayores_bootstrap"
+                                data-id-original="iban"
+                                maxlength="34"
+                                name="iban"
+                                placeholder="ES00 0000 0000 0000 0000 0000"
+                                required
+                                type="text"
+                            >
+                            <div
+                                class="invalid-feedback"
+                                id="iban-error--mayores_bootstrap"
+                                data-id-original="iban-error"
+                            ></div>
+                            <div class="valid-feedback" id="iban-ok--mayores_bootstrap" data-id-original="iban-ok"></div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <!-- ===== 5. Preferencias ===== -->
+            <fieldset class="mb-4">
+                <legend class="fs-6 fw-bold text-primary border-bottom pb-1 mb-3">
+                    <i class="bi bi-sliders"></i> 5. Preferencias
+                </legend>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <p class="form-label mb-1">Intereses * <small class="text-body-secondary">(de 1 a 3)</small></p>
+                        <div id="grupoIntereses--mayores_bootstrap" data-id-original="grupoIntereses">
+                            <!--
+                                RADIOS / CHECKBOX: form-check-input y form-check-label; los radios del mismo grupo comparten name.
+                            -->
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    data-nombre="Intereses"
+                                    id="int1--mayores_bootstrap"
+                                    data-id-original="int1"
+                                    name="intereses"
+                                    type="checkbox"
+                                    value="Diseño web"
+                                >
+                                <label class="form-check-label" for="int1--mayores_bootstrap">Diseño web</label>
+                            </div>
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    id="int2--mayores_bootstrap"
+                                    data-id-original="int2"
+                                    name="intereses"
+                                    type="checkbox"
+                                    value="Back-end"
+                                >
+                                <label class="form-check-label" for="int2--mayores_bootstrap">Back-end</label>
+                            </div>
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    id="int3--mayores_bootstrap"
+                                    data-id-original="int3"
+                                    name="intereses"
+                                    type="checkbox"
+                                    value="Bases de datos"
+                                >
+                                <label class="form-check-label" for="int3--mayores_bootstrap">Bases de datos</label>
+                            </div>
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    id="int4--mayores_bootstrap"
+                                    data-id-original="int4"
+                                    name="intereses"
+                                    type="checkbox"
+                                    value="Ciberseguridad"
+                                >
+                                <label class="form-check-label" for="int4--mayores_bootstrap">Ciberseguridad</label>
+                            </div>
+                        </div>
+                        <div
+                            class="invalid-feedback"
+                            id="int1-error--mayores_bootstrap"
+                            data-id-original="int1-error"
+                        ></div>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="form-label mb-1">Plan *</p>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                data-nombre="Plan"
+                                id="plan1--mayores_bootstrap"
+                                data-id-original="plan1"
+                                name="plan"
+                                required
+                                type="radio"
+                                value="Gratuito"
+                            >
+                            <label class="form-check-label" for="plan1--mayores_bootstrap">Gratuito</label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                id="plan2--mayores_bootstrap"
+                                data-id-original="plan2"
+                                name="plan"
+                                required
+                                type="radio"
+                                value="Estudiante"
+                            >
+                            <label class="form-check-label" for="plan2--mayores_bootstrap">Estudiante</label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                id="plan3--mayores_bootstrap"
+                                data-id-original="plan3"
+                                name="plan"
+                                required
+                                type="radio"
+                                value="Profesional"
+                            >
+                            <label class="form-check-label" for="plan3--mayores_bootstrap">Profesional</label>
+                        </div>
+                        <div
+                            class="invalid-feedback"
+                            id="plan1-error--mayores_bootstrap"
+                            data-id-original="plan1-error"
+                        ></div>
+                        <div class="form-check form-switch mt-3">
+                            <input
+                                checked
+                                class="form-check-input"
+                                id="boletin--mayores_bootstrap"
+                                data-id-original="boletin"
+                                name="boletin"
+                                role="switch"
+                                type="checkbox"
+                            >
+                            <label class="form-check-label" for="boletin--mayores_bootstrap">Recibir el boletín</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                data-nombre="Condiciones"
+                                id="terminos--mayores_bootstrap"
+                                data-id-original="terminos"
+                                name="terminos"
+                                required
+                                type="checkbox"
+                            >
+                            <label class="form-check-label" for="terminos--mayores_bootstrap">
+                                He leído y acepto las <a href="#">condiciones de uso</a> *
+                            </label>
+                            <div
+                                class="invalid-feedback"
+                                id="terminos-error--mayores_bootstrap"
+                                data-id-original="terminos-error"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="d-grid gap-2 d-sm-flex">
+                <button
+                    class="btn btn-primary btn-lg"
+                    id="btnRegistro--mayores_bootstrap"
+                    data-id-original="btnRegistro"
+                    type="submit"
+                >
+                    <i class="bi bi-person-plus"></i> Crear cuenta
+                </button>
+                <button class="btn btn-outline-secondary btn-lg" type="reset">Limpiar</button>
+            </div>
+            <p class="form-text mt-2 mb-0">* Campos obligatorios</p>
+        </form>
+        <!-- Modal de éxito -->
+        <div
+            aria-hidden="true"
+            aria-labelledby="modalRegistroTitulo--mayores_bootstrap"
+            class="modal fade"
+            id="modalRegistro--mayores_bootstrap"
+            data-id-original="modalRegistro"
+            tabindex="-1"
+        >
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header text-bg-success">
+                        <h1
+                            class="modal-title fs-5"
+                            id="modalRegistroTitulo--mayores_bootstrap"
+                            data-id-original="modalRegistroTitulo"
+                        >
+                            <i class="bi bi-check-circle-fill"></i> ¡Registro correcto!
+                        </h1>
+                        <button
+                            aria-label="Cerrar"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            type="button"
+                        ></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Estos son los datos que se enviarían al servidor:</p>
+                        <table class="table table-sm table-striped mb-0">
+                            <tbody id="tablaResumen--mayores_bootstrap" data-id-original="tablaResumen"></tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-success" data-bs-dismiss="modal" type="button">Aceptar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arranque de este ejercicio. Se ejecuta cuando el HTML y validar.js están cargados. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            iniciarDemo_mayores_bootstrap();
+        });
+    </script>
+
+    <!-- FIN EJERCICIO: mayores_bootstrap -->
+
+    <hr class="separador-ejercicio">
+
+</body>
+</html>

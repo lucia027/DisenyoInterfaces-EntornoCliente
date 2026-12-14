@@ -1,0 +1,7 @@
+<article [class.favorita]="favorita()">
+  <h3>{{ nombre() }}</h3>
+  <p>{{ horas() > 0 ? horas() + ' horas' : 'Horas sin definir' }}</p>
+  <button (click)="favorita.set(!favorita())">
+    {{ favorita() ? '★ Favorita' : '☆ Marcar' }}
+  </button>
+</article>

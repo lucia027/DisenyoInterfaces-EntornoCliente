@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Comunidades y ciudades autónomas de España.
+     codigo = código INE; iso = código ISO 3166-2 -->
+<comunidades>
+  <comunidad codigo="01" iso="ES-AN">
+    <nombre>Andalucía</nombre>
+  </comunidad>
+  <comunidad codigo="02" iso="ES-AR">
+    <nombre>Aragón</nombre>
+  </comunidad>
+  <comunidad codigo="03" iso="ES-AS">
+    <nombre>Principado de Asturias</nombre>
+  </comunidad>
+  <comunidad codigo="04" iso="ES-IB">
+    <nombre>Illes Balears</nombre>
+  </comunidad>
+  <comunidad codigo="05" iso="ES-CN">
+    <nombre>Canarias</nombre>
+  </comunidad>
+  <comunidad codigo="06" iso="ES-CB">
+    <nombre>Cantabria</nombre>
+  </comunidad>
+  <comunidad codigo="07" iso="ES-CL">
+    <nombre>Castilla y León</nombre>
+  </comunidad>
+  <comunidad codigo="08" iso="ES-CM">
+    <nombre>Castilla-La Mancha</nombre>
+  </comunidad>
+  <comunidad codigo="09" iso="ES-CT">
+    <nombre>Cataluña</nombre>
+  </comunidad>
+  <comunidad codigo="10" iso="ES-VC">
+    <nombre>Comunitat Valenciana</nombre>
+  </comunidad>
+  <comunidad codigo="11" iso="ES-EX">
+    <nombre>Extremadura</nombre>
+  </comunidad>
+  <comunidad codigo="12" iso="ES-GA">
+    <nombre>Galicia</nombre>
+  </comunidad>
+  <comunidad codigo="13" iso="ES-MD">
+    <nombre>Comunidad de Madrid</nombre>
+  </comunidad>
+  <comunidad codigo="14" iso="ES-MC">
+    <nombre>Región de Murcia</nombre>
+  </comunidad>
+  <comunidad codigo="15" iso="ES-NC">
+    <nombre>Comunidad Foral de Navarra</nombre>
+  </comunidad>
+  <comunidad codigo="16" iso="ES-PV">
+    <nombre>País Vasco</nombre>
+  </comunidad>
+  <comunidad codigo="17" iso="ES-RI">
+    <nombre>La Rioja</nombre>
+  </comunidad>
+  <comunidad codigo="18" iso="ES-CE">
+    <nombre>Ceuta</nombre>
+  </comunidad>
+  <comunidad codigo="19" iso="ES-ML">
+    <nombre>Melilla</nombre>
+  </comunidad>
+</comunidades>

@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  font-family: system-ui, sans-serif;
+  padding: 1rem 1.5rem;
+}
+
+h1 {
+  color: #c3002f;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+}

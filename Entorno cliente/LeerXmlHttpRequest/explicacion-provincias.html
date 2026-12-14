@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provincias y municipios · Explicación paso a paso</title>
+<style>
+  :root { --tinta:#121212; --suave:#4f595e; --rojo:#e3120b; --pizarra:#2e6f8e; --panel:#e3ecf0; --linea:#cfd9de; --codigo:#0f1a20; --ok:#1f7a4d; }
+  * { box-sizing:border-box; min-width:0; }
+  html { scroll-padding-top:64px; }
+  body { margin:0; font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--tinta); background:#fff; }
+  h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; font-weight:600; line-height:1.15; margin:0; text-wrap:balance; }
+  h1 { font-size:clamp(32px,4.6vw,48px); }
+  h2 { font-size:clamp(24px,3vw,32px); margin-top:6px; }
+  h3 { font-size:20px; margin:26px 0 6px; }
+  p { margin:12px 0; }
+  a { color:var(--pizarra); }
+  code { font:.92em ui-monospace,Menlo,Consolas,monospace; background:var(--panel); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  h2 code { background:none; padding:0; }
+  .cab { padding:0 max(5vw,16px) 26px; border-bottom:1px solid var(--linea); }
+  .tab { display:inline-block; background:var(--rojo); color:#fff; font-weight:600; font-size:14px; padding:6px 14px; border-radius:0 0 6px 6px; margin-bottom:22px; }
+  .lead { font-size:19px; color:var(--suave); max-width:66ch; }
+  .toc { display:flex; gap:4px; overflow-x:auto; white-space:nowrap; padding:8px max(5vw,16px); border-bottom:1px solid var(--linea); background:#fff; position:sticky; top:0; z-index:5; }
+  .toc a { flex:none; text-decoration:none; color:var(--tinta); font-size:14px; padding:8px 11px; border-radius:6px; }
+  .toc a:hover { background:var(--panel); }
+  main { max-width:1040px; margin:auto; padding:0 max(5vw,16px) 48px; }
+  section { border-top:1px solid var(--linea); padding:40px 0 12px; }
+  section:first-child { border-top:0; }
+  .paso { color:var(--rojo); font-weight:600; font-size:14px; }
+  .txt { max-width:70ch; }
+  ol.lista li, ul.lista li { margin:5px 0; }
+  pre { margin:16px 0; padding:16px 18px; background:var(--codigo); color:#e6edf0; border-radius:10px; overflow-x:auto; font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace; tab-size:2; position:relative; }
+  pre .c { color:#8fb3c4; } pre .s { color:#ffb4a9; } pre .k { color:#9ad1ff; font-weight:600; }
+  .archivo { font:600 13px ui-monospace,Menlo,Consolas,monospace; color:var(--pizarra); margin:18px 0 -10px; }
+  .nota { background:var(--panel); border-left:4px solid var(--pizarra); padding:12px 16px; border-radius:0 8px 8px 0; margin:18px 0; max-width:74ch; }
+  .nota.ojo { border-left-color:var(--rojo); }
+  .nota b:first-child { display:block; margin-bottom:2px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:14px 0; }
+  th,td { border-bottom:1px solid var(--linea); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--panel); }
+  .scroll { overflow-x:auto; }
+  .prueba { border:1px solid var(--linea); border-radius:10px; padding:14px; margin:18px 0; }
+  .prueba button { font:600 15px system-ui,sans-serif; background:var(--rojo); color:#fff; border:0; border-radius:8px; padding:10px 16px; min-height:44px; cursor:pointer; }
+  .prueba button:focus-visible { outline:3px solid var(--pizarra); outline-offset:2px; }
+  .prueba .que { margin:0 0 10px; color:var(--suave); font-size:15px; }
+  .salida { font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; background:var(--panel); border-radius:8px; padding:12px; margin-top:12px; min-height:48px; overflow-x:auto; }
+  .flujo { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:20px 0; padding:0; list-style:none; counter-reset:f; }
+  .flujo li { background:var(--panel); border-radius:10px; padding:12px 14px; font-size:15px; counter-increment:f; }
+  .flujo li::before { content:counter(f); display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--rojo); color:#fff; font-weight:600; font-size:14px; margin-right:8px; }
+  .flujo b { display:block; margin-top:6px; }
+  .datos { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .datos pre { margin:6px 0 0; }
+  .boton-sol { display:inline-block; background:var(--pizarra); color:#fff; text-decoration:none; font-weight:600; padding:12px 18px; border-radius:8px; margin-top:8px; }
+  footer { border-top:1px solid var(--linea); color:var(--suave); font-size:14px; text-align:center; padding:22px 16px; }
+  @media (max-width:600px) { table { font-size:13.5px; } }
+</style>
+</head>
+<body>
+<header class="cab">
+  <span class="tab">DWEC · Ajax con XML y CSV</span>
+  <h1>Provincias y municipios:<br>leer un XML y un CSV y unirlos</h1>
+  <p class="lead">Explicación paso a paso de la solución. Construimos una página con dos listados: las provincias, leídas de <code>provincias.xml</code>, y los municipios de cada provincia, leídos de <code>provincias-municipios.csv</code>. Los botones <b>Probar</b> ejecutan cada paso con los archivos reales.</p>
+  <a class="boton-sol" href="solucion-provincias.html">Ver la solución funcionando →</a>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <a href="#objetivo">Objetivo</a><a href="#archivos">Los archivos</a><a href="#preparar">Preparar</a><a href="#html">El HTML</a><a href="#xml">Leer el XML</a><a href="#pintar">Pintar provincias</a><a href="#csv">Leer el CSV</a><a href="#agrupar">Agrupar</a><a href="#unir">Unir y arrancar</a><a href="#filtro">Filtrar</a><a href="#errores">Errores típicos</a><a href="#ampliar">Ampliaciones</a>
+</nav>
+
+<main>
+<section id="objetivo">
+  <span class="paso">Punto de partida</span>
+  <h2>Qué vamos a construir</h2>
+  <div class="txt">
+    <p>Una página que, al cargarse, pide los dos archivos al servidor con <code>fetch</code> y muestra:</p>
+    <ul class="lista">
+      <li><b>Listado 1, provincias (XML):</b> código, nombre y número de municipios, con un buscador para filtrar.</li>
+      <li><b>Listado 2, municipios (CSV):</b> al elegir una provincia en un <code>&lt;select&gt;</code> o pulsarla en el listado 1, aparecen sus municipios ordenados alfabéticamente.</li>
+    </ul>
+    <p>El proceso completo cabe en seis ideas:</p>
+  </div>
+  <ol class="flujo">
+    <li>Pedir los archivos<b><code>fetch()</code></b></li>
+    <li>Convertir el XML<b><code>DOMParser</code></b></li>
+    <li>Decodificar el CSV<b><code>TextDecoder</code></b></li>
+    <li>Trocear el CSV<b><code>split()</code></b></li>
+    <li>Agrupar por provincia<b>objeto <code>{ '28': [...] }</code></b></li>
+    <li>Pintar en el DOM<b><code>createElement</code></b></li>
+  </ol>
+</section>
+
+<section id="archivos">
+  <span class="paso">Paso 1 · Analizar los datos</span>
+  <h2>Antes de programar, abre los archivos y mira cómo son</h2>
+  <div class="txt"><p>Es el paso que más errores evita. Fíjate en cada detalle:</p></div>
+  <div class="datos">
+    <div>
+      <p class="archivo">provincias.xml</p>
+<pre>&lt;provincias&gt;
+  &lt;provincia&gt;
+    &lt;codigo&gt;01&lt;/codigo&gt;
+    &lt;nombre&gt;ARABA/ALAVA&lt;/nombre&gt;
+  &lt;/provincia&gt;
+  &lt;provincia&gt;
+    &lt;codigo&gt;02&lt;/codigo&gt;
+    &lt;nombre&gt;ALBACETE&lt;/nombre&gt;
+  &lt;/provincia&gt;
+  …  (52 provincias)
+&lt;/provincias&gt;</pre>
+    </div>
+    <div>
+      <p class="archivo">provincias-municipios.csv</p>
+<pre>Relación de municipios y códigos por…;;;;
+CODAUTO;CPRO;CMUN;DC;NOMBRE
+16;01;051;3;Agurain/Salvatierra
+16;01;001;4;Alegría-Dulantzi
+16;01;002;9;Amurrio
+…  (8.132 municipios)
+19;52;001;8;Melilla</pre>
+    </div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Detalle</th><th>Consecuencia en el código</th></tr></thead>
+    <tbody>
+      <tr><td>El XML tiene un <code>&lt;provincia&gt;</code> por provincia, con <code>&lt;codigo&gt;</code> y <code>&lt;nombre&gt;</code></td><td>Recorremos los <code>&lt;provincia&gt;</code> y leemos el <code>textContent</code> de sus hijos</td></tr>
+      <tr><td>La <b>primera línea</b> del CSV es un título, no datos</td><td>Hay que saltarla</td></tr>
+      <tr><td>La <b>segunda línea</b> es la cabecera: <code>CODAUTO;CPRO;CMUN;DC;NOMBRE</code></td><td>Los datos empiezan en la línea 2 (contando desde 0)</td></tr>
+      <tr><td>El separador es <code>;</code></td><td><code>linea.split(';')</code></td></tr>
+      <tr><td>El CSV <b>no tiene nombre de provincia</b>, solo <code>CPRO</code></td><td>Unimos <code>CPRO</code> del CSV con <code>&lt;codigo&gt;</code> del XML</td></tr>
+      <tr><td>Los códigos llevan cero a la izquierda: <code>01</code></td><td>Los tratamos como <b>texto</b>, nunca como número (<code>'01'</code> ≠ <code>1</code>)</td></tr>
+      <tr><td>El CSV está guardado en <b>ISO-8859-1</b>, no en UTF-8</td><td>Hay que decodificarlo con <code>TextDecoder</code> (paso 5)</td></tr>
+      <tr><td>Saltos de línea de Windows (<code>\r\n</code>) y línea vacía al final</td><td><code>split(/\r?\n/)</code> y saltar las líneas vacías</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="preparar">
+  <span class="paso">Paso 2 · Preparar el proyecto</span>
+  <h2>Todos los archivos en la misma carpeta, abiertos con Live Server</h2>
+  <pre>municipios/
+├── explicacion-provincias.html   ← esta página
+├── solucion-provincias.html      ← la página de la solución
+├── solucion-provincias.js        ← el código de la solución
+├── provincias.xml
+└── provincias-municipios.csv</pre>
+  <div class="nota ojo"><b>No funciona con doble clic</b>Si la dirección del navegador empieza por <code>file://</code>, el navegador bloquea <code>fetch</code>. Abre la carpeta en VS Code y usa <b>Open with Live Server</b> (dirección <code>http://127.0.0.1:5500/…</code>).</div>
+  <div class="prueba">
+    <p class="que">Comprueba si esta página está servida correctamente:</p>
+    <button type="button" data-demo="servidor">Probar</button>
+    <div class="salida" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="html">
+  <span class="paso">Paso 3 · La estructura HTML</span>
+  <h2>El HTML solo tiene contenedores vacíos con <code>id</code></h2>
+  <div class="txt"><p>JavaScript rellenará la lista de provincias, el <code>&lt;select&gt;</code> y la lista de municipios. El párrafo <code>#estado</code> sirve para informar de la carga o de un error. El <code>&lt;script&gt;</code> va al final del <code>&lt;body&gt;</code> para que los elementos ya existan cuando se ejecute.</p></div>
+  <p class="archivo">solucion-provincias.html (fragmento del &lt;body&gt;)</p>
+<pre>&lt;header&gt;
+  &lt;h1&gt;Provincias y municipios de España&lt;/h1&gt;
+  &lt;p class=&quot;fuente&quot;&gt;Datos: &lt;code&gt;provincias.xml&lt;/code&gt; y &lt;code&gt;provincias-municipios.csv&lt;/code&gt; (relación de municipios del INE a 1 de enero de 2024).&lt;/p&gt;
+  &lt;p id=&quot;estado&quot; aria-live=&quot;polite&quot;&gt;Cargando datos…&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  <span class="c">&lt;!-- Listado 1: provincias leídas del XML --&gt;</span>
+  &lt;section id=&quot;provincias&quot;&gt;
+    &lt;h2&gt;Provincias&lt;/h2&gt;
+    &lt;p class=&quot;fuente&quot;&gt;Leídas de &lt;code&gt;provincias.xml&lt;/code&gt;. Pulsa una para ver sus municipios.&lt;/p&gt;
+    &lt;label for=&quot;filtro&quot;&gt;Buscar provincia por nombre o código&lt;/label&gt;
+    &lt;input id=&quot;filtro&quot; type=&quot;search&quot; placeholder=&quot;Ej.: Madrid, cor, 28…&quot; autocomplete=&quot;off&quot;&gt;
+    &lt;ul id=&quot;lista-provincias&quot;&gt;&lt;/ul&gt;
+    &lt;p id=&quot;sin-resultados&quot; hidden&gt;Ninguna provincia coincide con la búsqueda.&lt;/p&gt;
+  &lt;/section&gt;
+
+  <span class="c">&lt;!-- Listado 2: municipios leídos del CSV --&gt;</span>
+  &lt;section id=&quot;municipios&quot;&gt;
+    &lt;h2&gt;Municipios por provincia&lt;/h2&gt;
+    &lt;p class=&quot;fuente&quot;&gt;Leídos de &lt;code&gt;provincias-municipios.csv&lt;/code&gt; y filtrados por el código de provincia.&lt;/p&gt;
+    &lt;label for=&quot;select-provincia&quot;&gt;Provincia&lt;/label&gt;
+    &lt;select id=&quot;select-provincia&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;— Elige una provincia —&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p id=&quot;titulo-municipios&quot;&gt;Elige una provincia&lt;/p&gt;
+    &lt;ol id=&quot;lista-municipios&quot;&gt;&lt;/ol&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script src=&quot;solucion-provincias.js&quot;&gt;&lt;/script&gt;</pre>
+</section>
+
+<section id="xml">
+  <span class="paso">Paso 4 · Leer el XML</span>
+  <h2>Del archivo XML a un array de objetos</h2>
+  <div class="txt">
+    <ol class="lista">
+      <li><code>fetch(RUTA_XML)</code> pide el archivo. Comprobamos <code>respuesta.ok</code>, porque un 404 no hace saltar el <code>catch</code>.</li>
+      <li><code>respuesta.text()</code> devuelve el XML como texto.</li>
+      <li><code>DOMParser</code> lo convierte en un documento que se recorre como el DOM. Si el XML está mal escrito, aparece una etiqueta <code>&lt;parsererror&gt;</code>.</li>
+      <li><code>getElementsByTagName('provincia')</code> da todas las provincias. De cada una leemos <code>codigo</code> y <code>nombre</code>.</li>
+      <li>Guardamos todo en un <b>array de objetos</b>. Así el resto del programa ya no depende del XML.</li>
+    </ol>
+  </div>
+  <p class="archivo">solucion-provincias.js</p>
+<pre><span class="k">async</span> <span class="k">function</span> cargarProvincias() {
+  <span class="k">const</span> respuesta = <span class="k">await</span> fetch(RUTA_XML);
+  <span class="k">if</span> (!respuesta.ok) {
+    <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&#39;No se pudo cargar &#39;</span> + RUTA_XML + <span class="s">&#39; (&#39;</span> + respuesta.status + <span class="s">&#39;)&#39;</span>);
+  }
+  <span class="k">const</span> texto = <span class="k">await</span> respuesta.text();
+  <span class="k">const</span> xml = <span class="k">new</span> DOMParser().parseFromString(texto, <span class="s">&#39;application/xml&#39;</span>);
+  <span class="k">if</span> (xml.querySelector(<span class="s">&#39;parsererror&#39;</span>)) {
+    <span class="k">throw</span> <span class="k">new</span> Error(RUTA_XML + <span class="s">&#39; está mal formado&#39;</span>);
+  }
+
+  <span class="k">const</span> provincias = [];
+  <span class="k">const</span> nodos = xml.getElementsByTagName(<span class="s">&#39;provincia&#39;</span>);
+  <span class="k">for</span> (<span class="k">const</span> nodo <span class="k">of</span> nodos) {
+    provincias.push({
+      codigo: nodo.getElementsByTagName(<span class="s">&#39;codigo&#39;</span>)[0].textContent.trim(),
+      nombre: nodo.getElementsByTagName(<span class="s">&#39;nombre&#39;</span>)[0].textContent.trim()
+    });
+  }
+  <span class="k">return</span> provincias; <span class="c">// [{ codigo: &#39;01&#39;, nombre: &#39;ARABA/ALAVA&#39; }, ...]</span>
+}</pre>
+  <div class="nota"><b>¿Por qué <code>async</code> / <code>await</code>?</b>La función espera a que llegue el archivo sin bloquear la página. Por ser <code>async</code>, devuelve una promesa: quien la use tendrá que hacer <code>await cargarProvincias()</code>.</div>
+  <div class="prueba">
+    <p class="que">Lee <code>provincias.xml</code>, enseña el principio del texto recibido y el array resultante:</p>
+    <button type="button" data-demo="xml">Probar</button>
+    <div class="salida" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="pintar">
+  <span class="paso">Paso 5 · Listado 1</span>
+  <h2>Pintar las provincias con <code>createElement</code> y <code>textContent</code></h2>
+  <div class="txt">
+    <p>Por cada provincia creamos un <code>&lt;li&gt;</code> con tres <code>&lt;span&gt;</code>: código, nombre y número de municipios (que sale del CSV, como veremos). Usamos <code>textContent</code> y no <code>innerHTML</code>, porque los datos vienen de un archivo y así nunca se interpretan como HTML.</p>
+    <p>Guardamos el código en <code>li.dataset.codigo</code> (atributo <code>data-codigo</code>) para saber qué provincia se ha pulsado.</p>
+  </div>
+<pre><span class="k">function</span> pintarProvincias(provincias, municipios) {
+  <span class="k">const</span> lista = document.getElementById(<span class="s">&#39;lista-provincias&#39;</span>);
+  lista.replaceChildren(); <span class="c">// vaciamos la lista</span>
+
+  provincias.forEach(provincia =&gt; {
+    <span class="k">const</span> total = (municipios[provincia.codigo] || []).length;
+
+    <span class="k">const</span> li = document.createElement(<span class="s">&#39;li&#39;</span>);
+    li.dataset.codigo = provincia.codigo;
+
+    <span class="k">const</span> codigo = document.createElement(<span class="s">&#39;span&#39;</span>);
+    codigo.className = <span class="s">&#39;codigo&#39;</span>;
+    codigo.textContent = provincia.codigo;
+
+    <span class="k">const</span> nombre = document.createElement(<span class="s">&#39;span&#39;</span>);
+    nombre.className = <span class="s">&#39;nombre&#39;</span>;
+    nombre.textContent = provincia.nombre;
+
+    <span class="k">const</span> cuenta = document.createElement(<span class="s">&#39;span&#39;</span>);
+    cuenta.className = <span class="s">&#39;cuenta&#39;</span>;
+    cuenta.textContent = total + <span class="s">&#39; municipios&#39;</span>;
+
+    li.append(codigo, nombre, cuenta);
+    lista.appendChild(li);
+  });
+}</pre>
+  <div class="txt"><p>El <code>&lt;select&gt;</code> se rellena igual, con un <code>&lt;option&gt;</code> por provincia. El <code>value</code> es el código, que es lo que usaremos para buscar.</p></div>
+<pre><span class="k">function</span> rellenarSelect(provincias) {
+  <span class="k">const</span> select = document.getElementById(<span class="s">&#39;select-provincia&#39;</span>);
+  provincias.forEach(provincia =&gt; {
+    <span class="k">const</span> opcion = document.createElement(<span class="s">&#39;option&#39;</span>);
+    opcion.value = provincia.codigo;
+    opcion.textContent = provincia.codigo + <span class="s">&#39; · &#39;</span> + provincia.nombre;
+    select.appendChild(opcion);
+  });
+}</pre>
+</section>
+
+<section id="csv">
+  <span class="paso">Paso 6 · Leer el CSV</span>
+  <h2>El CSV tiene tres trampas: la codificación, los saltos de línea y las dos primeras líneas</h2>
+  <h3>Trampa 1: la codificación de caracteres</h3>
+  <div class="txt">
+    <p><code>respuesta.text()</code> <b>siempre</b> interpreta el archivo como UTF-8. Este CSV se guardó en <b>ISO-8859-1</b> (Latin-1), la codificación antigua de Windows y de Excel en español. Cada letra con tilde ocupa un byte distinto y aparece el carácter de sustitución <code>�</code>.</p>
+    <p>La solución es leer los <b>bytes</b> con <code>arrayBuffer()</code> y decodificarlos con <code>new TextDecoder('iso-8859-1')</code>.</p>
+  </div>
+  <div class="prueba">
+    <p class="que">Compara las líneas 3 a 6 del CSV leídas de las dos formas:</p>
+    <button type="button" data-demo="codificacion">Probar</button>
+    <div class="salida" aria-live="polite"></div>
+  </div>
+  <div class="nota"><b>¿Cómo sé la codificación de un archivo?</b>VS Code la muestra en la barra inferior derecha (pone «UTF-8» o «Western (ISO 8859-1)»). En un terminal de Mac o Linux, <code>file provincias-municipios.csv</code> también lo indica.</div>
+
+  <h3>Trampas 2 y 3: saltos de línea y líneas que no son datos</h3>
+  <div class="txt">
+    <p>El archivo usa saltos de Windows (<code>\r\n</code>). Con <code>split('\n')</code> cada línea terminaría con un <code>\r</code> invisible, y el último campo (el nombre) llevaría ese carácter pegado. <code>split(/\r?\n/)</code> sirve para los dos tipos de salto. Además, empezamos el bucle en <code>i = 2</code> para saltar el título y la cabecera, y descartamos la línea vacía del final.</p>
+  </div>
+  <div class="prueba">
+    <p class="que">Muestra cuántas líneas hay, las dos primeras y la última:</p>
+    <button type="button" data-demo="lineas">Probar</button>
+    <div class="salida" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="agrupar">
+  <span class="paso">Paso 7 · Agrupar</span>
+  <h2>Agrupar los municipios en un objeto cuya clave es el código de provincia</h2>
+  <div class="txt">
+    <p>Tenemos 8.132 líneas, pero lo que necesitamos es responder rápido a «dame los municipios de la provincia 28». Para eso los agrupamos en un objeto:</p>
+  </div>
+<pre>{
+  '01': [ { codigo: '01051', nombre: 'Agurain/Salvatierra' }, { codigo: '01001', nombre: 'Alegría-Dulantzi' }, … ],
+  '02': [ … ],
+  …
+  '28': [ { codigo: '28001', nombre: 'Acebeda, La' }, … ]
+}</pre>
+  <div class="txt">
+    <p>Con la <b>desestructuración</b> <code>const [codauto, cpro, cmun, dc, nombre] = linea.split(';')</code> damos nombre a cada columna en una sola línea. Si la provincia aún no está en el objeto, creamos su array vacío y luego añadimos el municipio. Al final ordenamos cada array con <code>localeCompare(…, 'es')</code>, que ordena bien las tildes y la ñ.</p>
+  </div>
+  <p class="archivo">solucion-provincias.js</p>
+<pre><span class="k">async</span> <span class="k">function</span> cargarMunicipios() {
+  <span class="k">const</span> respuesta = <span class="k">await</span> fetch(RUTA_CSV);
+  <span class="k">if</span> (!respuesta.ok) {
+    <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&#39;No se pudo cargar &#39;</span> + RUTA_CSV + <span class="s">&#39; (&#39;</span> + respuesta.status + <span class="s">&#39;)&#39;</span>);
+  }
+  <span class="c">// El CSV está guardado en ISO-8859-1 (Latin-1), no en UTF-8.</span>
+  <span class="c">// Si usáramos respuesta.text(), las tildes y las eñes saldrían como �.</span>
+  <span class="k">const</span> bytes = <span class="k">await</span> respuesta.arrayBuffer();
+  <span class="k">const</span> texto = <span class="k">new</span> TextDecoder(<span class="s">&#39;iso-8859-1&#39;</span>).decode(bytes);
+
+  <span class="k">const</span> lineas = texto.split(/\r?\n/); <span class="c">// el archivo usa saltos de línea de Windows (\r\n)</span>
+  <span class="k">const</span> municipiosPorProvincia = {};
+
+  <span class="c">// Línea 0 = título del INE, línea 1 = cabecera → los datos empiezan en la línea 2</span>
+  <span class="k">for</span> (<span class="k">let</span> i = 2; i &lt; lineas.length; i++) {
+    <span class="k">const</span> linea = lineas[i].trim();
+    <span class="k">if</span> (linea === <span class="s">&#39;&#39;</span>) <span class="k">continue</span>; <span class="c">// saltamos la línea vacía del final</span>
+
+    <span class="k">const</span> [codauto, cpro, cmun, dc, nombre] = linea.split(<span class="s">&#39;;&#39;</span>);
+    <span class="k">if</span> (!municipiosPorProvincia[cpro]) {
+      municipiosPorProvincia[cpro] = [];
+    }
+    municipiosPorProvincia[cpro].push({ codigo: cpro + cmun, nombre: nombre });
+  }
+
+  <span class="c">// Ordenamos cada provincia alfabéticamente con las reglas del español (á, ñ...)</span>
+  <span class="k">for</span> (<span class="k">const</span> cpro <span class="k">in</span> municipiosPorProvincia) {
+    municipiosPorProvincia[cpro].sort((a, b) =&gt; a.nombre.localeCompare(b.nombre, <span class="s">&#39;es&#39;</span>));
+  }
+  <span class="k">return</span> municipiosPorProvincia; <span class="c">// { &#39;01&#39;: [{ codigo: &#39;01001&#39;, nombre: &#39;Alegría-Dulantzi&#39; }, ...], ... }</span>
+}</pre>
+  <div class="prueba">
+    <p class="que">Ejecuta la agrupación y muestra algunos resultados:</p>
+    <button type="button" data-demo="agrupar">Probar</button>
+    <div class="salida" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="unir">
+  <span class="paso">Paso 8 · Unir los datos y arrancar</span>
+  <h2>Cargar los dos archivos a la vez y unirlos por el código</h2>
+  <div class="txt">
+    <p><code>Promise.all</code> lanza las dos cargas en paralelo y espera a que terminen ambas. Después ya tenemos en memoria <code>provincias</code> (array) y <code>municipios</code> (objeto agrupado), y unirlos es inmediato: <code>municipios[provincia.codigo]</code>.</p>
+    <p>Todo va dentro de un <code>try … catch</code>. Si falla cualquier archivo, el mensaje aparece en <code>#estado</code>, y si la página se abrió con <code>file://</code> se indica que hay que usar Live Server.</p>
+  </div>
+<pre><span class="k">async</span> <span class="k">function</span> iniciar() {
+  <span class="k">const</span> estado = document.getElementById(<span class="s">&#39;estado&#39;</span>);
+  <span class="k">try</span> {
+    <span class="k">const</span> [provincias, municipios] = <span class="k">await</span> Promise.all([cargarProvincias(), cargarMunicipios()]);
+
+    pintarProvincias(provincias, municipios);
+    rellenarSelect(provincias);
+
+    <span class="k">const</span> totalMunicipios = Object.values(municipios).reduce((suma, lista) =&gt; suma + lista.length, 0);
+    estado.textContent = provincias.length + <span class="s">&#39; provincias y &#39;</span> + totalMunicipios + <span class="s">&#39; municipios cargados.&#39;</span>;
+
+    <span class="k">const</span> select = document.getElementById(<span class="s">&#39;select-provincia&#39;</span>);
+    select.addEventListener(<span class="s">&#39;change&#39;</span>, () =&gt; pintarMunicipios(select.value, provincias, municipios));
+
+    document.getElementById(<span class="s">&#39;filtro&#39;</span>).addEventListener(<span class="s">&#39;input&#39;</span>, e =&gt; filtrarProvincias(e.target.value));
+
+    <span class="c">// Al pulsar una provincia de la lista, se muestran sus municipios</span>
+    document.getElementById(<span class="s">&#39;lista-provincias&#39;</span>).addEventListener(<span class="s">&#39;click&#39;</span>, e =&gt; {
+      <span class="k">const</span> li = e.target.closest(<span class="s">&#39;li&#39;</span>);
+      <span class="k">if</span> (!li) <span class="k">return</span>;
+      select.value = li.dataset.codigo;
+      pintarMunicipios(li.dataset.codigo, provincias, municipios);
+      document.getElementById(<span class="s">&#39;municipios&#39;</span>).scrollIntoView({ behavior: <span class="s">&#39;smooth&#39;</span> });
+    });
+  } <span class="k">catch</span> (error) {
+    estado.textContent = <span class="s">&#39;Error: &#39;</span> + error.message;
+    <span class="k">if</span> (location.protocol === <span class="s">&#39;file:&#39;</span>) {
+      estado.textContent += <span class="s">&#39;. Has abierto la página con doble clic: ábrela con Live Server.&#39;</span>;
+    }
+    estado.classList.add(<span class="s">&#39;error&#39;</span>);
+  }
+}</pre>
+  <div class="txt"><p>Cuando el usuario elige una provincia, buscamos su nombre en el array (<code>find</code>) y sus municipios en el objeto, y pintamos la lista:</p></div>
+<pre><span class="k">function</span> pintarMunicipios(codigo, provincias, municipios) {
+  <span class="k">const</span> titulo = document.getElementById(<span class="s">&#39;titulo-municipios&#39;</span>);
+  <span class="k">const</span> lista = document.getElementById(<span class="s">&#39;lista-municipios&#39;</span>);
+  lista.replaceChildren();
+
+  <span class="k">const</span> provincia = provincias.find(p =&gt; p.codigo === codigo);
+  <span class="k">if</span> (!provincia) {
+    titulo.textContent = <span class="s">&#39;Elige una provincia&#39;</span>;
+    <span class="k">return</span>;
+  }
+
+  <span class="k">const</span> delaProvincia = municipios[codigo] || [];
+  titulo.textContent = provincia.nombre + <span class="s">&#39; · &#39;</span> + delaProvincia.length + <span class="s">&#39; municipios&#39;</span>;
+
+  delaProvincia.forEach(municipio =&gt; {
+    <span class="k">const</span> li = document.createElement(<span class="s">&#39;li&#39;</span>);
+    li.textContent = municipio.nombre;
+    li.title = <span class="s">&#39;Código INE &#39;</span> + municipio.codigo;
+    lista.appendChild(li);
+  });
+}</pre>
+  <div class="nota"><b>Delegación de eventos</b>En lugar de poner un <code>addEventListener</code> en cada uno de los 52 <code>&lt;li&gt;</code>, ponemos uno solo en la lista. Con <code>e.target.closest('li')</code> sabemos qué elemento se ha pulsado.</div>
+</section>
+
+<section id="filtro">
+  <span class="paso">Paso 9 · Filtrar</span>
+  <h2>Un buscador como el «Filter List» de W3Schools, pero sin depender de las tildes</h2>
+  <div class="txt">
+    <p>En cada pulsación de tecla (evento <code>input</code>) recorremos los <code>&lt;li&gt;</code> y ocultamos los que no coinciden con la propiedad <code>hidden</code>. Para que «coruna» encuentre «A CORUÑA» y «avila» encuentre «AVILA», quitamos tildes a los dos textos: <code>normalize('NFD')</code> separa cada letra de su tilde y la expresión regular borra las tildes.</p>
+  </div>
+<pre><span class="k">function</span> quitarTildes(texto) {
+  <span class="k">return</span> texto.normalize(<span class="s">&#39;NFD&#39;</span>).replace(/[̀-ͯ]/g, <span class="s">&#39;&#39;</span>).toUpperCase();
+}
+
+<span class="k">function</span> filtrarProvincias(textoBuscado) {
+  <span class="k">const</span> buscado = quitarTildes(textoBuscado.trim());
+  <span class="k">const</span> elementos = document.querySelectorAll(<span class="s">&#39;#lista-provincias li&#39;</span>);
+  <span class="k">let</span> visibles = 0;
+
+  elementos.forEach(li =&gt; {
+    <span class="k">const</span> nombre = quitarTildes(li.querySelector(<span class="s">&#39;.nombre&#39;</span>).textContent);
+    <span class="k">const</span> coincide = nombre.includes(buscado) || li.dataset.codigo.startsWith(buscado);
+    li.hidden = !coincide;
+    <span class="k">if</span> (coincide) visibles++;
+  });
+  document.getElementById(<span class="s">&#39;sin-resultados&#39;</span>).hidden = visibles &gt; 0;
+}</pre>
+</section>
+
+<section id="errores">
+  <span class="paso">Repaso</span>
+  <h2>Errores típicos y cómo reconocerlos</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td>Error de CORS en la consola</td><td>Página abierta con doble clic (<code>file://</code>)</td><td>Abrirla con Live Server</td></tr>
+      <tr><td>«Alegr�a», «A�ana»</td><td>CSV en ISO-8859-1 leído con <code>text()</code></td><td><code>arrayBuffer()</code> + <code>TextDecoder('iso-8859-1')</code></td></tr>
+      <tr><td>Aparece una provincia llamada <code>CPRO</code> o una con el título del INE</td><td>No se han saltado las dos primeras líneas</td><td>Empezar el bucle en <code>i = 2</code></td></tr>
+      <tr><td>Todas las provincias tienen 0 municipios</td><td>Se compara <code>'01'</code> con <code>1</code>, o hay espacios o <code>\r</code></td><td>Códigos como texto, <code>trim()</code> y <code>split(/\r?\n/)</code></td></tr>
+      <tr><td>Error <code>Cannot read properties of undefined</code> en la última línea</td><td>La línea vacía final se procesa como si fuera un municipio</td><td><code>if (linea === '') continue;</code></td></tr>
+      <tr><td>La lista sale vacía sin ningún error</td><td>El 404 no hace saltar el <code>catch</code></td><td>Comprobar <code>respuesta.ok</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="ampliar">
+  <span class="paso">Para seguir practicando</span>
+  <h2>Ampliaciones propuestas</h2>
+  <ol class="lista txt">
+    <li>Añade un buscador de <b>municipios</b> dentro de la provincia elegida.</li>
+    <li>Ordena el listado de provincias por número de municipios (de mayor a menor) con un botón.</li>
+    <li>Usa la columna <code>CODAUTO</code> para añadir un primer <code>&lt;select&gt;</code> de comunidad autónoma que filtre las provincias.</li>
+    <li>Convierte el campo de búsqueda en un <b>autocompletado</b> de municipios de toda España (ejercicio 3 de W3Schools).</li>
+    <li>Muestra en una tabla el código INE completo del municipio (<code>CPRO + CMUN + DC</code>).</li>
+  </ol>
+  <p><a class="boton-sol" href="solucion-provincias.html">Ver la solución funcionando →</a></p>
+</section>
+</main>
+<footer>DWEC · Ejemplo de Ajax con XML y CSV. Datos: relación de municipios del INE a 1 de enero de 2024.</footer>
+
+<script>
+// ===== Pruebas de cada paso (solo para esta página explicativa) =====
+const demos = {
+  async servidor() {
+    if (location.protocol === 'file:') {
+      return '✘ La página está abierta con file://\n  fetch no funcionará. Ábrela con Live Server.';
+    }
+    const r = await fetch('provincias.xml', { method: 'HEAD' });
+    return (r.ok ? '✔ ' : '✘ ') + 'Servida desde ' + location.origin + '\n' +
+      'provincias.xml → ' + r.status + (r.ok ? ' (encontrado)' : ' (no encontrado: ¿está en la misma carpeta?)');
+  },
+  async xml() {
+    const texto = await (await fetch('provincias.xml')).text();
+    const xml = new DOMParser().parseFromString(texto, 'application/xml');
+    const provincias = [...xml.getElementsByTagName('provincia')].map(n => ({
+      codigo: n.getElementsByTagName('codigo')[0].textContent.trim(),
+      nombre: n.getElementsByTagName('nombre')[0].textContent.trim()
+    }));
+    return '1) Texto recibido (primeros 120 caracteres):\n' + texto.slice(0, 120) + '…\n\n' +
+      '2) Array de objetos: ' + provincias.length + ' provincias. Las tres primeras:\n' +
+      JSON.stringify(provincias.slice(0, 3), null, 2);
+  },
+  async codificacion() {
+    const r1 = await fetch('provincias-municipios.csv');
+    const conText = (await r1.text()).split(/\r?\n/).slice(2, 6);
+    const r2 = await fetch('provincias-municipios.csv');
+    const conDecoder = new TextDecoder('iso-8859-1').decode(await r2.arrayBuffer()).split(/\r?\n/).slice(2, 6);
+    return '✘ Con respuesta.text() (UTF-8):\n  ' + conText.join('\n  ') +
+      '\n\n✔ Con TextDecoder(\'iso-8859-1\'):\n  ' + conDecoder.join('\n  ');
+  },
+  async lineas() {
+    const bytes = await (await fetch('provincias-municipios.csv')).arrayBuffer();
+    const texto = new TextDecoder('iso-8859-1').decode(bytes);
+    const malas = texto.split('\n');
+    const lineas = texto.split(/\r?\n/);
+    return 'Total de líneas: ' + lineas.length + '\n' +
+      'lineas[0] (título):   ' + JSON.stringify(lineas[0]) + '\n' +
+      'lineas[1] (cabecera): ' + JSON.stringify(lineas[1]) + '\n' +
+      'lineas[2] (1.º dato): ' + JSON.stringify(lineas[2]) + '\n' +
+      'Última línea:         ' + JSON.stringify(lineas[lineas.length - 1]) + '  ← vacía, hay que saltarla\n\n' +
+      'Con split(\'\\n\') la línea 2 sería ' + JSON.stringify(malas[2]) + '  ← fíjate en el \\r del final';
+  },
+  async agrupar() {
+    const texto = new TextDecoder('iso-8859-1').decode(await (await fetch('provincias-municipios.csv')).arrayBuffer());
+    const lineas = texto.split(/\r?\n/);
+    const grupos = {};
+    for (let i = 2; i < lineas.length; i++) {
+      const linea = lineas[i].trim();
+      if (linea === '') continue;
+      const [codauto, cpro, cmun, dc, nombre] = linea.split(';');
+      (grupos[cpro] = grupos[cpro] || []).push(nombre);
+    }
+    const total = Object.values(grupos).reduce((s, l) => s + l.length, 0);
+    const mayor = Object.entries(grupos).sort((a, b) => b[1].length - a[1].length)[0];
+    return 'Provincias distintas (claves del objeto): ' + Object.keys(grupos).length + '\n' +
+      'Municipios en total: ' + total + '\n\n' +
+      "grupos['28'].length → " + grupos['28'].length + ' municipios en Madrid\n' +
+      "grupos['01'].slice(0, 3) → " + JSON.stringify(grupos['01'].slice(0, 3)) + '\n' +
+      "grupos['51'] → " + JSON.stringify(grupos['51']) + '\n\n' +
+      'Provincia con más municipios: ' + mayor[0] + ' (' + mayor[1].length + ')';
+  }
+};
+
+document.querySelectorAll('.prueba button').forEach(boton => {
+  boton.addEventListener('click', async () => {
+    const salida = boton.nextElementSibling;
+    salida.textContent = 'Ejecutando…';
+    try {
+      salida.textContent = await demos[boton.dataset.demo]();
+    } catch (error) {
+      salida.textContent = '✘ ' + error.message +
+        (location.protocol === 'file:' ? '\nLa página está abierta con file://: ábrela con Live Server.' : '');
+    }
+  });
+});
+</script>
+</body>
+</html>

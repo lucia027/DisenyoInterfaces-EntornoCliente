@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  font-family: system-ui, sans-serif;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+h1 {
+  color: #c3002f;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input:not([type]) {
+  flex: 1;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #999;
+  border-radius: 8px;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #c3002f;
+  background: #c3002f;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+li.hecha label {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.borrar {
+  background: none;
+  color: #a10026;
+  border: 0;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

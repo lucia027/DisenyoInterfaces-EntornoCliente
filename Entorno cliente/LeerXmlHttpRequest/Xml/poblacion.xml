@@ -1,0 +1,468 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<poblaciones>
+  <poblacion codigo="04-01" provincia="04">
+    <nombre>Almería</nombre>
+  </poblacion>
+  <poblacion codigo="04-02" provincia="04">
+    <nombre>Roquetas de Mar</nombre>
+  </poblacion>
+  <poblacion codigo="04-03" provincia="04">
+    <nombre>El Ejido</nombre>
+  </poblacion>
+  <poblacion codigo="11-01" provincia="11">
+    <nombre>Cádiz</nombre>
+  </poblacion>
+  <poblacion codigo="11-02" provincia="11">
+    <nombre>Jerez de la Frontera</nombre>
+  </poblacion>
+  <poblacion codigo="11-03" provincia="11">
+    <nombre>Algeciras</nombre>
+  </poblacion>
+  <poblacion codigo="14-01" provincia="14">
+    <nombre>Córdoba</nombre>
+  </poblacion>
+  <poblacion codigo="14-02" provincia="14">
+    <nombre>Lucena</nombre>
+  </poblacion>
+  <poblacion codigo="14-03" provincia="14">
+    <nombre>Puente Genil</nombre>
+  </poblacion>
+  <poblacion codigo="18-01" provincia="18">
+    <nombre>Granada</nombre>
+  </poblacion>
+  <poblacion codigo="18-02" provincia="18">
+    <nombre>Motril</nombre>
+  </poblacion>
+  <poblacion codigo="18-03" provincia="18">
+    <nombre>Loja</nombre>
+  </poblacion>
+  <poblacion codigo="21-01" provincia="21">
+    <nombre>Huelva</nombre>
+  </poblacion>
+  <poblacion codigo="21-02" provincia="21">
+    <nombre>Lepe</nombre>
+  </poblacion>
+  <poblacion codigo="21-03" provincia="21">
+    <nombre>Ayamonte</nombre>
+  </poblacion>
+  <poblacion codigo="23-01" provincia="23">
+    <nombre>Jaén</nombre>
+  </poblacion>
+  <poblacion codigo="23-02" provincia="23">
+    <nombre>Linares</nombre>
+  </poblacion>
+  <poblacion codigo="23-03" provincia="23">
+    <nombre>Úbeda</nombre>
+  </poblacion>
+  <poblacion codigo="29-01" provincia="29">
+    <nombre>Málaga</nombre>
+  </poblacion>
+  <poblacion codigo="29-02" provincia="29">
+    <nombre>Marbella</nombre>
+  </poblacion>
+  <poblacion codigo="29-03" provincia="29">
+    <nombre>Fuengirola</nombre>
+  </poblacion>
+  <poblacion codigo="41-01" provincia="41">
+    <nombre>Sevilla</nombre>
+  </poblacion>
+  <poblacion codigo="41-02" provincia="41">
+    <nombre>Dos Hermanas</nombre>
+  </poblacion>
+  <poblacion codigo="41-03" provincia="41">
+    <nombre>Utrera</nombre>
+  </poblacion>
+  <poblacion codigo="22-01" provincia="22">
+    <nombre>Huesca</nombre>
+  </poblacion>
+  <poblacion codigo="22-02" provincia="22">
+    <nombre>Jaca</nombre>
+  </poblacion>
+  <poblacion codigo="22-03" provincia="22">
+    <nombre>Barbastro</nombre>
+  </poblacion>
+  <poblacion codigo="44-01" provincia="44">
+    <nombre>Teruel</nombre>
+  </poblacion>
+  <poblacion codigo="44-02" provincia="44">
+    <nombre>Alcañiz</nombre>
+  </poblacion>
+  <poblacion codigo="44-03" provincia="44">
+    <nombre>Calamocha</nombre>
+  </poblacion>
+  <poblacion codigo="50-01" provincia="50">
+    <nombre>Zaragoza</nombre>
+  </poblacion>
+  <poblacion codigo="50-02" provincia="50">
+    <nombre>Calatayud</nombre>
+  </poblacion>
+  <poblacion codigo="50-03" provincia="50">
+    <nombre>Ejea de los Caballeros</nombre>
+  </poblacion>
+  <poblacion codigo="33-01" provincia="33">
+    <nombre>Oviedo</nombre>
+  </poblacion>
+  <poblacion codigo="33-02" provincia="33">
+    <nombre>Gijón</nombre>
+  </poblacion>
+  <poblacion codigo="33-03" provincia="33">
+    <nombre>Avilés</nombre>
+  </poblacion>
+  <poblacion codigo="07-01" provincia="07">
+    <nombre>Palma</nombre>
+  </poblacion>
+  <poblacion codigo="07-02" provincia="07">
+    <nombre>Manacor</nombre>
+  </poblacion>
+  <poblacion codigo="07-03" provincia="07">
+    <nombre>Eivissa</nombre>
+  </poblacion>
+  <poblacion codigo="35-01" provincia="35">
+    <nombre>Las Palmas de Gran Canaria</nombre>
+  </poblacion>
+  <poblacion codigo="35-02" provincia="35">
+    <nombre>Telde</nombre>
+  </poblacion>
+  <poblacion codigo="35-03" provincia="35">
+    <nombre>Arrecife</nombre>
+  </poblacion>
+  <poblacion codigo="38-01" provincia="38">
+    <nombre>Santa Cruz de Tenerife</nombre>
+  </poblacion>
+  <poblacion codigo="38-02" provincia="38">
+    <nombre>La Laguna</nombre>
+  </poblacion>
+  <poblacion codigo="38-03" provincia="38">
+    <nombre>La Orotava</nombre>
+  </poblacion>
+  <poblacion codigo="39-01" provincia="39">
+    <nombre>Santander</nombre>
+  </poblacion>
+  <poblacion codigo="39-02" provincia="39">
+    <nombre>Torrelavega</nombre>
+  </poblacion>
+  <poblacion codigo="39-03" provincia="39">
+    <nombre>Castro-Urdiales</nombre>
+  </poblacion>
+  <poblacion codigo="05-01" provincia="05">
+    <nombre>Ávila</nombre>
+  </poblacion>
+  <poblacion codigo="05-02" provincia="05">
+    <nombre>Arévalo</nombre>
+  </poblacion>
+  <poblacion codigo="05-03" provincia="05">
+    <nombre>Arenas de San Pedro</nombre>
+  </poblacion>
+  <poblacion codigo="09-01" provincia="09">
+    <nombre>Burgos</nombre>
+  </poblacion>
+  <poblacion codigo="09-02" provincia="09">
+    <nombre>Miranda de Ebro</nombre>
+  </poblacion>
+  <poblacion codigo="09-03" provincia="09">
+    <nombre>Aranda de Duero</nombre>
+  </poblacion>
+  <poblacion codigo="24-01" provincia="24">
+    <nombre>León</nombre>
+  </poblacion>
+  <poblacion codigo="24-02" provincia="24">
+    <nombre>Ponferrada</nombre>
+  </poblacion>
+  <poblacion codigo="24-03" provincia="24">
+    <nombre>Astorga</nombre>
+  </poblacion>
+  <poblacion codigo="34-01" provincia="34">
+    <nombre>Palencia</nombre>
+  </poblacion>
+  <poblacion codigo="34-02" provincia="34">
+    <nombre>Guardo</nombre>
+  </poblacion>
+  <poblacion codigo="34-03" provincia="34">
+    <nombre>Aguilar de Campoo</nombre>
+  </poblacion>
+  <poblacion codigo="37-01" provincia="37">
+    <nombre>Salamanca</nombre>
+  </poblacion>
+  <poblacion codigo="37-02" provincia="37">
+    <nombre>Béjar</nombre>
+  </poblacion>
+  <poblacion codigo="37-03" provincia="37">
+    <nombre>Ciudad Rodrigo</nombre>
+  </poblacion>
+  <poblacion codigo="40-01" provincia="40">
+    <nombre>Segovia</nombre>
+  </poblacion>
+  <poblacion codigo="40-02" provincia="40">
+    <nombre>Cuéllar</nombre>
+  </poblacion>
+  <poblacion codigo="40-03" provincia="40">
+    <nombre>El Espinar</nombre>
+  </poblacion>
+  <poblacion codigo="42-01" provincia="42">
+    <nombre>Soria</nombre>
+  </poblacion>
+  <poblacion codigo="42-02" provincia="42">
+    <nombre>Almazán</nombre>
+  </poblacion>
+  <poblacion codigo="42-03" provincia="42">
+    <nombre>El Burgo de Osma</nombre>
+  </poblacion>
+  <poblacion codigo="47-01" provincia="47">
+    <nombre>Valladolid</nombre>
+  </poblacion>
+  <poblacion codigo="47-02" provincia="47">
+    <nombre>Medina del Campo</nombre>
+  </poblacion>
+  <poblacion codigo="47-03" provincia="47">
+    <nombre>Tordesillas</nombre>
+  </poblacion>
+  <poblacion codigo="49-01" provincia="49">
+    <nombre>Zamora</nombre>
+  </poblacion>
+  <poblacion codigo="49-02" provincia="49">
+    <nombre>Benavente</nombre>
+  </poblacion>
+  <poblacion codigo="49-03" provincia="49">
+    <nombre>Toro</nombre>
+  </poblacion>
+  <poblacion codigo="02-01" provincia="02">
+    <nombre>Albacete</nombre>
+  </poblacion>
+  <poblacion codigo="02-02" provincia="02">
+    <nombre>Hellín</nombre>
+  </poblacion>
+  <poblacion codigo="02-03" provincia="02">
+    <nombre>Villarrobledo</nombre>
+  </poblacion>
+  <poblacion codigo="13-01" provincia="13">
+    <nombre>Ciudad Real</nombre>
+  </poblacion>
+  <poblacion codigo="13-02" provincia="13">
+    <nombre>Puertollano</nombre>
+  </poblacion>
+  <poblacion codigo="13-03" provincia="13">
+    <nombre>Tomelloso</nombre>
+  </poblacion>
+  <poblacion codigo="16-01" provincia="16">
+    <nombre>Cuenca</nombre>
+  </poblacion>
+  <poblacion codigo="16-02" provincia="16">
+    <nombre>Tarancón</nombre>
+  </poblacion>
+  <poblacion codigo="16-03" provincia="16">
+    <nombre>San Clemente</nombre>
+  </poblacion>
+  <poblacion codigo="19-01" provincia="19">
+    <nombre>Guadalajara</nombre>
+  </poblacion>
+  <poblacion codigo="19-02" provincia="19">
+    <nombre>Azuqueca de Henares</nombre>
+  </poblacion>
+  <poblacion codigo="19-03" provincia="19">
+    <nombre>Sigüenza</nombre>
+  </poblacion>
+  <poblacion codigo="45-01" provincia="45">
+    <nombre>Toledo</nombre>
+  </poblacion>
+  <poblacion codigo="45-02" provincia="45">
+    <nombre>Talavera de la Reina</nombre>
+  </poblacion>
+  <poblacion codigo="45-03" provincia="45">
+    <nombre>Illescas</nombre>
+  </poblacion>
+  <poblacion codigo="08-01" provincia="08">
+    <nombre>Barcelona</nombre>
+  </poblacion>
+  <poblacion codigo="08-02" provincia="08">
+    <nombre>Badalona</nombre>
+  </poblacion>
+  <poblacion codigo="08-03" provincia="08">
+    <nombre>Sabadell</nombre>
+  </poblacion>
+  <poblacion codigo="17-01" provincia="17">
+    <nombre>Girona</nombre>
+  </poblacion>
+  <poblacion codigo="17-02" provincia="17">
+    <nombre>Figueres</nombre>
+  </poblacion>
+  <poblacion codigo="17-03" provincia="17">
+    <nombre>Blanes</nombre>
+  </poblacion>
+  <poblacion codigo="25-01" provincia="25">
+    <nombre>Lleida</nombre>
+  </poblacion>
+  <poblacion codigo="25-02" provincia="25">
+    <nombre>Balaguer</nombre>
+  </poblacion>
+  <poblacion codigo="25-03" provincia="25">
+    <nombre>Tàrrega</nombre>
+  </poblacion>
+  <poblacion codigo="43-01" provincia="43">
+    <nombre>Tarragona</nombre>
+  </poblacion>
+  <poblacion codigo="43-02" provincia="43">
+    <nombre>Reus</nombre>
+  </poblacion>
+  <poblacion codigo="43-03" provincia="43">
+    <nombre>Tortosa</nombre>
+  </poblacion>
+  <poblacion codigo="03-01" provincia="03">
+    <nombre>Alicante</nombre>
+  </poblacion>
+  <poblacion codigo="03-02" provincia="03">
+    <nombre>Elche</nombre>
+  </poblacion>
+  <poblacion codigo="03-03" provincia="03">
+    <nombre>Benidorm</nombre>
+  </poblacion>
+  <poblacion codigo="12-01" provincia="12">
+    <nombre>Castelló de la Plana</nombre>
+  </poblacion>
+  <poblacion codigo="12-02" provincia="12">
+    <nombre>Vila-real</nombre>
+  </poblacion>
+  <poblacion codigo="12-03" provincia="12">
+    <nombre>Vinaròs</nombre>
+  </poblacion>
+  <poblacion codigo="46-01" provincia="46">
+    <nombre>València</nombre>
+  </poblacion>
+  <poblacion codigo="46-02" provincia="46">
+    <nombre>Gandia</nombre>
+  </poblacion>
+  <poblacion codigo="46-03" provincia="46">
+    <nombre>Torrent</nombre>
+  </poblacion>
+  <poblacion codigo="06-01" provincia="06">
+    <nombre>Badajoz</nombre>
+  </poblacion>
+  <poblacion codigo="06-02" provincia="06">
+    <nombre>Mérida</nombre>
+  </poblacion>
+  <poblacion codigo="06-03" provincia="06">
+    <nombre>Don Benito</nombre>
+  </poblacion>
+  <poblacion codigo="10-01" provincia="10">
+    <nombre>Cáceres</nombre>
+  </poblacion>
+  <poblacion codigo="10-02" provincia="10">
+    <nombre>Plasencia</nombre>
+  </poblacion>
+  <poblacion codigo="10-03" provincia="10">
+    <nombre>Trujillo</nombre>
+  </poblacion>
+  <poblacion codigo="15-01" provincia="15">
+    <nombre>A Coruña</nombre>
+  </poblacion>
+  <poblacion codigo="15-02" provincia="15">
+    <nombre>Santiago de Compostela</nombre>
+  </poblacion>
+  <poblacion codigo="15-03" provincia="15">
+    <nombre>Ferrol</nombre>
+  </poblacion>
+  <poblacion codigo="27-01" provincia="27">
+    <nombre>Lugo</nombre>
+  </poblacion>
+  <poblacion codigo="27-02" provincia="27">
+    <nombre>Monforte de Lemos</nombre>
+  </poblacion>
+  <poblacion codigo="27-03" provincia="27">
+    <nombre>Viveiro</nombre>
+  </poblacion>
+  <poblacion codigo="32-01" provincia="32">
+    <nombre>Ourense</nombre>
+  </poblacion>
+  <poblacion codigo="32-02" provincia="32">
+    <nombre>Verín</nombre>
+  </poblacion>
+  <poblacion codigo="32-03" provincia="32">
+    <nombre>O Carballiño</nombre>
+  </poblacion>
+  <poblacion codigo="36-01" provincia="36">
+    <nombre>Pontevedra</nombre>
+  </poblacion>
+  <poblacion codigo="36-02" provincia="36">
+    <nombre>Vigo</nombre>
+  </poblacion>
+  <poblacion codigo="36-03" provincia="36">
+    <nombre>Vilagarcía de Arousa</nombre>
+  </poblacion>
+  <poblacion codigo="28-01" provincia="28">
+    <nombre>Madrid</nombre>
+  </poblacion>
+  <poblacion codigo="28-02" provincia="28">
+    <nombre>Leganés</nombre>
+  </poblacion>
+  <poblacion codigo="28-03" provincia="28">
+    <nombre>Getafe</nombre>
+  </poblacion>
+  <poblacion codigo="28-04" provincia="28">
+    <nombre>Alcorcón</nombre>
+  </poblacion>
+  <poblacion codigo="28-05" provincia="28">
+    <nombre>Móstoles</nombre>
+  </poblacion>
+  <poblacion codigo="28-06" provincia="28">
+    <nombre>Alcalá de Henares</nombre>
+  </poblacion>
+  <poblacion codigo="30-01" provincia="30">
+    <nombre>Murcia</nombre>
+  </poblacion>
+  <poblacion codigo="30-02" provincia="30">
+    <nombre>Cartagena</nombre>
+  </poblacion>
+  <poblacion codigo="30-03" provincia="30">
+    <nombre>Lorca</nombre>
+  </poblacion>
+  <poblacion codigo="31-01" provincia="31">
+    <nombre>Pamplona</nombre>
+  </poblacion>
+  <poblacion codigo="31-02" provincia="31">
+    <nombre>Tudela</nombre>
+  </poblacion>
+  <poblacion codigo="31-03" provincia="31">
+    <nombre>Estella-Lizarra</nombre>
+  </poblacion>
+  <poblacion codigo="01-01" provincia="01">
+    <nombre>Vitoria-Gasteiz</nombre>
+  </poblacion>
+  <poblacion codigo="01-02" provincia="01">
+    <nombre>Laudio</nombre>
+  </poblacion>
+  <poblacion codigo="01-03" provincia="01">
+    <nombre>Amurrio</nombre>
+  </poblacion>
+  <poblacion codigo="20-01" provincia="20">
+    <nombre>Donostia-San Sebastián</nombre>
+  </poblacion>
+  <poblacion codigo="20-02" provincia="20">
+    <nombre>Irun</nombre>
+  </poblacion>
+  <poblacion codigo="20-03" provincia="20">
+    <nombre>Eibar</nombre>
+  </poblacion>
+  <poblacion codigo="48-01" provincia="48">
+    <nombre>Bilbao</nombre>
+  </poblacion>
+  <poblacion codigo="48-02" provincia="48">
+    <nombre>Barakaldo</nombre>
+  </poblacion>
+  <poblacion codigo="48-03" provincia="48">
+    <nombre>Getxo</nombre>
+  </poblacion>
+  <poblacion codigo="26-01" provincia="26">
+    <nombre>Logroño</nombre>
+  </poblacion>
+  <poblacion codigo="26-02" provincia="26">
+    <nombre>Calahorra</nombre>
+  </poblacion>
+  <poblacion codigo="26-03" provincia="26">
+    <nombre>Haro</nombre>
+  </poblacion>
+  <poblacion codigo="51-01" provincia="51">
+    <nombre>Ceuta</nombre>
+  </poblacion>
+  <poblacion codigo="52-01" provincia="52">
+    <nombre>Melilla</nombre>
+  </poblacion>
+</poblaciones>

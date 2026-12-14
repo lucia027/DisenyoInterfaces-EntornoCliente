@@ -1,0 +1,16 @@
+<header>
+  <h1>Módulos de {{ ciclo }}</h1>
+</header>
+
+<!-- El componente padre usa al hijo varias veces y le pasa datos -->
+<div class="rejilla">
+  <app-tarjeta-modulo nombre="Entorno Cliente" curso="Desarrollo Web" [horas]="140" />
+  <app-tarjeta-modulo nombre="Entorno Servidor" curso="Desarrollo Web" [horas]="160" />
+  <app-tarjeta-modulo nombre="Despliegue" curso="Desarrollo Web" [horas]="80" />
+  <app-tarjeta-modulo nombre="Diseño de Interfaces" curso="Desarrollo Web" />
+  <app-tarjeta-modulo nombre="Tarjeta de pruebecita" curso="Desarrollo Web"/>
+</div>
+
+<footer>
+  <app-app-pie holis="app-pie"/>
+</footer>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comunidades, provincias y poblaciones - JSON</title>
+</head>
+<body>
+    <h1>Selects encadenados - JSON</h1>
+
+    <p><label for="comunidad">Comunidad autónoma</label></p>
+    <select id="comunidad">
+        <option value="">Selecciona una comunidad</option>
+    </select>
+
+    <p><label for="provincia">Provincia</label></p>
+    <select id="provincia" disabled>
+        <option value="">Selecciona una provincia</option>
+    </select>
+
+    <p><label for="poblacion">Población</label></p>
+    <select id="poblacion" disabled>
+        <option value="">Selecciona una población</option>
+    </select>
+    <p id="resultado" aria-live="polite"></p>
+    <p id="error" role="alert"></p>
+
+    <script>
+        const comunidad = document.getElementById("comunidad");
+        const provincia = document.getElementById("provincia");
+        const poblacion = document.getElementById("poblacion");
+        const resultado = document.getElementById("resultado");
+        const error = document.getElementById("error");
+
+        let comunidades = [];
+        let provincias = [];
+        let poblaciones = [];
+
+        // Leer un archivo JSON mediante fetch.
+        async function cargarJSON(archivo) {
+            const respuesta = await fetch(archivo);
+            if (!respuesta.ok) {
+                throw new Error("No se pudo cargar " + archivo);
+            }
+            return await respuesta.json();
+        }
+
+        // Vaciar y rellenar un select con su opción inicial.
+        function rellenarSelect(select, lista, textoInicial) {
+            select.innerHTML = "";
+            const inicial = document.createElement("option");
+            inicial.value = "";
+            inicial.textContent = textoInicial;
+            select.appendChild(inicial);
+
+            for (let i = 0; i < lista.length; i++) {
+                const opcion = document.createElement("option");
+                opcion.value = lista[i].code;
+                opcion.textContent = lista[i].label;
+                select.appendChild(opcion);
+            }
+        }
+
+        function mostrarResultado() {
+            resultado.textContent = "";
+            if (poblacion.value !== "") {
+                resultado.textContent = comunidad.options[comunidad.selectedIndex].textContent + " / " +
+                    provincia.options[provincia.selectedIndex].textContent + " / " +
+                    poblacion.options[poblacion.selectedIndex].textContent;
+            }
+        }
+
+        // Buscar los hijos cuyo código de padre coincide con el seleccionado.
+        function buscarHijos(lista, codigoPadre) {
+            const hijos = [];
+            for (let i = 0; i < lista.length; i++) {
+                if (lista[i].parent_code === codigoPadre) {
+                    hijos.push(lista[i]);
+                }
+            }
+            return hijos;
+        }
+
+        function cambiarComunidad() {
+            const hijos = buscarHijos(provincias, comunidad.value);
+            rellenarSelect(provincia, hijos, "Selecciona una provincia");
+            rellenarSelect(poblacion, [], "Selecciona una población");
+            provincia.disabled = comunidad.value === "" || hijos.length === 0;
+            poblacion.disabled = true;
+            mostrarResultado();
+        }
+
+        function cambiarProvincia() {
+            const hijos = buscarHijos(poblaciones, provincia.value);
+            rellenarSelect(poblacion, hijos, "Selecciona una población");
+            poblacion.disabled = provincia.value === "" || hijos.length === 0;
+            mostrarResultado();
+        }
+
+        async function iniciar() {
+            try {
+                comunidades = await cargarJSON("cc-aa.json");
+                provincias = await cargarJSON("provincias.json");
+                poblaciones = await cargarJSON("poblacion.json");
+                rellenarSelect(comunidad, comunidades, "Selecciona una comunidad");
+                comunidad.disabled = false;
+            } catch (e) {
+                error.textContent = e.message + ". Abre el HTML con Live Server.";
+            }
+        }
+
+        comunidad.addEventListener("change", cambiarComunidad);
+        provincia.addEventListener("change", cambiarProvincia);
+        poblacion.addEventListener("change", mostrarResultado);
+        iniciar();
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<h1>Calculadora de la nota final</h1>
+
+<p class="ayuda">
+  Examen 60 % · Prácticas 30 % · Actitud 10 %.
+  Con menos de un 4 en cualquier apartado se suspende automáticamente.
+</p>
+
+<div class="notas">
+  <label>
+    Examen
+    <input #ex type="number" min="0" max="10" step="0.1" value="0" (input)="cambiar('examen', ex)" />
+  </label>
+
+  <label>
+    Prácticas
+    <input #pr type="number" min="0" max="10" step="0.1" value="0" (input)="cambiar('practicas', pr)" />
+  </label>
+
+  <label>
+    Actitud
+    <input #ac type="number" min="0" max="10" step="0.1" value="0" (input)="cambiar('actitud', ac)" />
+  </label>
+</div>
+
+@if (errores().length > 0) {
+  <ul class="errores">
+    @for (e of errores(); track e) {
+      <li>{{ e }}</li>
+    }
+  </ul>
+} @else {
+  <div class="resultado" [class.aprobado]="aprobado()">
+    <p class="nota">{{ notaFinal().toFixed(2) }}</p>
+    <p class="calificacion">{{ calificacion() }}</p>
+
+    @if (!notaMinima()) {
+      <p>Necesitas al menos un 4 en cada apartado para aprobar.</p>
+    }
+  </div>
+}

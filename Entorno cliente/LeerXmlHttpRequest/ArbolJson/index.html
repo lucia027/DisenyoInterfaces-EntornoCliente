@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comunidades, provincias y poblaciones - JSON en árbol</title>
+</head>
+<body>
+    <h1>Selects encadenados - JSON en árbol</h1>
+
+    <p><label for="comunidad">Comunidad autónoma</label></p>
+    <select id="comunidad">
+        <option value="">Selecciona una comunidad</option>
+    </select>
+
+    <p><label for="provincia">Provincia</label></p>
+    <select id="provincia" disabled>
+        <option value="">Selecciona una provincia</option>
+    </select>
+
+    <p><label for="poblacion">Población</label></p>
+    <select id="poblacion" disabled>
+        <option value="">Selecciona una población</option>
+    </select>
+    <p id="resultado" aria-live="polite"></p>
+    <p id="error" role="alert"></p>
+
+    <script>
+        const comunidad = document.getElementById("comunidad");
+        const provincia = document.getElementById("provincia");
+        const poblacion = document.getElementById("poblacion");
+        const resultado = document.getElementById("resultado");
+        const error = document.getElementById("error");
+
+        let comunidades = [];
+        let provincias = [];
+
+        // Leer un archivo JSON mediante fetch.
+        async function cargarJSON(archivo) {
+            const respuesta = await fetch(archivo);
+            if (!respuesta.ok) {
+                throw new Error("No se pudo cargar " + archivo);
+            }
+            return await respuesta.json();
+        }
+
+        // Vaciar y rellenar un select con su opción inicial.
+        function rellenarSelect(select, lista, textoInicial) {
+            select.innerHTML = "";
+            const inicial = document.createElement("option");
+            inicial.value = "";
+            inicial.textContent = textoInicial;
+            select.appendChild(inicial);
+
+            for (let i = 0; i < lista.length; i++) {
+                const opcion = document.createElement("option");
+                opcion.value = lista[i].code;
+                opcion.textContent = lista[i].label;
+                select.appendChild(opcion);
+            }
+        }
+
+        function mostrarResultado() {
+            resultado.textContent = "";
+            if (poblacion.value !== "") {
+                resultado.textContent = comunidad.options[comunidad.selectedIndex].textContent + " / " +
+                    provincia.options[provincia.selectedIndex].textContent + " / " +
+                    poblacion.options[poblacion.selectedIndex].textContent;
+            }
+        }
+
+        // Buscar un elemento por su código dentro de una rama del árbol.
+        function buscarElemento(lista, codigo) {
+            for (let i = 0; i < lista.length; i++) {
+                if (lista[i].code === codigo) {
+                    return lista[i];
+                }
+            }
+            return null;
+        }
+
+        function cambiarComunidad() {
+            const elegida = buscarElemento(comunidades, comunidad.value);
+            provincias = [];
+            if (elegida !== null) {
+                provincias = elegida.provincias;
+            }
+            rellenarSelect(provincia, provincias, "Selecciona una provincia");
+            rellenarSelect(poblacion, [], "Selecciona una población");
+            provincia.disabled = provincias.length === 0;
+            poblacion.disabled = true;
+            mostrarResultado();
+        }
+
+        function cambiarProvincia() {
+            const elegida = buscarElemento(provincias, provincia.value);
+            let poblaciones = [];
+            if (elegida !== null) {
+                poblaciones = elegida.poblaciones;
+            }
+            rellenarSelect(poblacion, poblaciones, "Selecciona una población");
+            poblacion.disabled = poblaciones.length === 0;
+            mostrarResultado();
+        }
+
+        async function iniciar() {
+            try {
+                const arbol = await cargarJSON("arbol.json");
+                comunidades = arbol.comunidades;
+                rellenarSelect(comunidad, comunidades, "Selecciona una comunidad");
+                comunidad.disabled = false;
+            } catch (e) {
+                error.textContent = e.message + ". Abre el HTML con Live Server.";
+            }
+        }
+
+        comunidad.addEventListener("change", cambiarComunidad);
+        provincia.addEventListener("change", cambiarProvincia);
+        poblacion.addEventListener("change", mostrarResultado);
+        iniciar();
+    </script>
+</body>
+</html>

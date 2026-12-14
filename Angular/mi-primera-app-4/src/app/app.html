@@ -1,0 +1,49 @@
+<h2>Módulos de 2º DAW</h2>
+
+<label>
+  <input type="checkbox" (change)="soloPendientes.set(!soloPendientes())" />
+  Mostrar solo pendientes
+</label>
+
+<!-- @for recorre una lista; track identifica cada elemento -->
+<ul>
+  @for (modulo of visibles(); track modulo.nombre; let i = $index) {
+    <li [class.superado]="modulo.superado">
+      {{ i + 1 }}. {{ modulo.nombre }} ({{ modulo.horas }} h)
+      <!-- @if muestra un bloque solo si se cumple la condición -->
+      @if (modulo.superado) {
+        <span class="etiqueta">superado</span>
+      } @else {
+        <span class="etiqueta pendiente">pendiente</span>
+      }
+    </li>
+  } @empty {
+    <li>¡No queda ningún módulo pendiente! 🎉</li>
+  }
+</ul>
+<p>Horas totales: {{ total() }}</p>
+
+
+<h2>Nivel en Angular</h2>
+<select #sel (change)="cambiarNivel(sel.value)">
+  <option value="basico">Básico</option>
+  <option value="medio">Medio</option>
+  <option value="avanzado">Avanzado</option>
+  <option value="experto">Experto</option>
+</select>
+
+<!-- @switch elige un bloque según un valor -->
+@switch (nivel()) {
+  @case ('basico') {
+    <p>Empieza por componentes, plantillas y signals.</p>
+  }
+  @case ('medio') {
+    <p>Sigue con servicios, rutas y formularios.</p>
+  }
+  @case ('avanzado') {
+    <p>Prueba con peticiones HTTP, pruebas y despliegue.</p>
+  }
+  @default {
+    <p>Domina los conceptos más avanzados de Angular.</p>
+  }
+}

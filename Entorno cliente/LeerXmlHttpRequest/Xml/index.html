@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comunidades, provincias y poblaciones - XML</title>
+</head>
+<body>
+    <h1>Selects encadenados - XML</h1>
+
+    <p><label for="comunidad">Comunidad autónoma</label></p>
+    <select id="comunidad">
+        <option value="">Selecciona una comunidad</option>
+    </select>
+
+    <p><label for="provincia">Provincia</label></p>
+    <select id="provincia" disabled>
+        <option value="">Selecciona una provincia</option>
+    </select>
+
+    <p><label for="poblacion">Población</label></p>
+    <select id="poblacion" disabled>
+        <option value="">Selecciona una población</option>
+    </select>
+    <p id="resultado" aria-live="polite"></p>
+    <p id="error" role="alert"></p>
+
+    <script>
+        const comunidad = document.getElementById("comunidad");
+        const provincia = document.getElementById("provincia");
+        const poblacion = document.getElementById("poblacion");
+        const resultado = document.getElementById("resultado");
+        const error = document.getElementById("error");
+
+        let comunidades = [];
+        let provincias = [];
+        let poblaciones = [];
+
+        function cargarXML(archivo, etiqueta, atributoPadre) {
+            return new Promise(function (resolve, reject) {
+                const xhr = new XMLHttpRequest();
+                xhr.open("GET", archivo);
+                xhr.overrideMimeType("text/xml");
+
+                xhr.onload = function () {
+                    if (xhr.status !== 200 || xhr.responseXML === null) {
+                        reject(new Error("No se pudo cargar " + archivo));
+                        return;
+                    }
+                    const elementos = xhr.responseXML.getElementsByTagName(etiqueta);
+                    const lista = [];
+                    for (let i = 0; i < elementos.length; i++) {
+                        const codigo = elementos[i].getAttribute("codigo");
+                        const nombre = elementos[i].getElementsByTagName("nombre")[0].textContent;
+                        let padre = "0";
+                        if (atributoPadre !== "") {
+                            padre = elementos[i].getAttribute(atributoPadre);
+                        }
+                        lista.push({ code: codigo, label: nombre, parent_code: padre });
+                    }
+                    resolve(lista);
+                };
+                xhr.onerror = function () {
+                    reject(new Error("No se pudo cargar " + archivo));
+                };
+                xhr.send();
+            });
+        }
+
+        function rellenarSelect(select, lista, textoInicial) {
+            select.innerHTML = "";
+            const inicial = document.createElement("option");
+            inicial.value = "";
+            inicial.textContent = textoInicial;
+            select.appendChild(inicial);
+
+            for (let i = 0; i < lista.length; i++) {
+                const opcion = document.createElement("option");
+                opcion.value = lista[i].code;
+                opcion.textContent = lista[i].label;
+                select.appendChild(opcion);
+            }
+        }
+
+        function mostrarResultado() {
+            resultado.textContent = "";
+            if (poblacion.value !== "") {
+                resultado.textContent = comunidad.options[comunidad.selectedIndex].textContent + " / " +
+                    provincia.options[provincia.selectedIndex].textContent + " / " +
+                    poblacion.options[poblacion.selectedIndex].textContent;
+            }
+        }
+
+        function buscarHijos(lista, codigoPadre) {
+            const hijos = [];
+            for (let i = 0; i < lista.length; i++) {
+                if (lista[i].parent_code === codigoPadre) {
+                    hijos.push(lista[i]);
+                }
+            }
+            return hijos;
+        }
+
+        function cambiarComunidad() {
+            const hijos = buscarHijos(provincias, comunidad.value);
+            rellenarSelect(provincia, hijos, "Selecciona una provincia");
+            rellenarSelect(poblacion, [], "Selecciona una población");
+            provincia.disabled = comunidad.value === "" || hijos.length === 0;
+            poblacion.disabled = true;
+            mostrarResultado();
+        }
+
+        function cambiarProvincia() {
+            const hijos = buscarHijos(poblaciones, provincia.value);
+            rellenarSelect(poblacion, hijos, "Selecciona una población");
+            poblacion.disabled = provincia.value === "" || hijos.length === 0;
+            mostrarResultado();
+        }
+
+        async function iniciar() {
+            try {
+                comunidades = await cargarXML("cc-aa.xml", "comunidad", "");
+                provincias = await cargarXML("provincias.xml", "provincia", "comunidad");
+                poblaciones = await cargarXML("poblacion.xml", "poblacion", "provincia");
+                rellenarSelect(comunidad, comunidades, "Selecciona una comunidad");
+                comunidad.disabled = false;
+            } catch (e) {
+                error.textContent = e.message + ". Abre el HTML con Live Server.";
+            }
+        }
+
+        comunidad.addEventListener("change", cambiarComunidad);
+        provincia.addEventListener("change", cambiarProvincia);
+        poblacion.addEventListener("change", mostrarResultado);
+        iniciar();
+    </script>
+</body>
+</html>

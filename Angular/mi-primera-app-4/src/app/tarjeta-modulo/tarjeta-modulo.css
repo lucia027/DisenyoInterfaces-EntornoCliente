@@ -1,0 +1,25 @@
+article {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+}
+
+article.favorita {
+  border-color: #c3002f;
+  background: #fff1f4;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  background: none;
+  color: #c3002f;
+  cursor: pointer;
+  padding: 0;
+}

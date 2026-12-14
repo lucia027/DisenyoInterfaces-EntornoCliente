@@ -1,0 +1,1050 @@
+{
+  "comunidades": [
+    {
+      "code": "01",
+      "label": "Andalucía",
+      "provincias": [
+        {
+          "code": "04",
+          "label": "Almería",
+          "poblaciones": [
+            {
+              "code": "04-01",
+              "label": "Almería"
+            },
+            {
+              "code": "04-02",
+              "label": "Roquetas de Mar"
+            },
+            {
+              "code": "04-03",
+              "label": "El Ejido"
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "label": "Cádiz",
+          "poblaciones": [
+            {
+              "code": "11-01",
+              "label": "Cádiz"
+            },
+            {
+              "code": "11-02",
+              "label": "Jerez de la Frontera"
+            },
+            {
+              "code": "11-03",
+              "label": "Algeciras"
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "label": "Córdoba",
+          "poblaciones": [
+            {
+              "code": "14-01",
+              "label": "Córdoba"
+            },
+            {
+              "code": "14-02",
+              "label": "Lucena"
+            },
+            {
+              "code": "14-03",
+              "label": "Puente Genil"
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "label": "Granada",
+          "poblaciones": [
+            {
+              "code": "18-01",
+              "label": "Granada"
+            },
+            {
+              "code": "18-02",
+              "label": "Motril"
+            },
+            {
+              "code": "18-03",
+              "label": "Loja"
+            }
+          ]
+        },
+        {
+          "code": "21",
+          "label": "Huelva",
+          "poblaciones": [
+            {
+              "code": "21-01",
+              "label": "Huelva"
+            },
+            {
+              "code": "21-02",
+              "label": "Lepe"
+            },
+            {
+              "code": "21-03",
+              "label": "Ayamonte"
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "label": "Jaén",
+          "poblaciones": [
+            {
+              "code": "23-01",
+              "label": "Jaén"
+            },
+            {
+              "code": "23-02",
+              "label": "Linares"
+            },
+            {
+              "code": "23-03",
+              "label": "Úbeda"
+            }
+          ]
+        },
+        {
+          "code": "29",
+          "label": "Málaga",
+          "poblaciones": [
+            {
+              "code": "29-01",
+              "label": "Málaga"
+            },
+            {
+              "code": "29-02",
+              "label": "Marbella"
+            },
+            {
+              "code": "29-03",
+              "label": "Fuengirola"
+            }
+          ]
+        },
+        {
+          "code": "41",
+          "label": "Sevilla",
+          "poblaciones": [
+            {
+              "code": "41-01",
+              "label": "Sevilla"
+            },
+            {
+              "code": "41-02",
+              "label": "Dos Hermanas"
+            },
+            {
+              "code": "41-03",
+              "label": "Utrera"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "label": "Aragón",
+      "provincias": [
+        {
+          "code": "22",
+          "label": "Huesca",
+          "poblaciones": [
+            {
+              "code": "22-01",
+              "label": "Huesca"
+            },
+            {
+              "code": "22-02",
+              "label": "Jaca"
+            },
+            {
+              "code": "22-03",
+              "label": "Barbastro"
+            }
+          ]
+        },
+        {
+          "code": "44",
+          "label": "Teruel",
+          "poblaciones": [
+            {
+              "code": "44-01",
+              "label": "Teruel"
+            },
+            {
+              "code": "44-02",
+              "label": "Alcañiz"
+            },
+            {
+              "code": "44-03",
+              "label": "Calamocha"
+            }
+          ]
+        },
+        {
+          "code": "50",
+          "label": "Zaragoza",
+          "poblaciones": [
+            {
+              "code": "50-01",
+              "label": "Zaragoza"
+            },
+            {
+              "code": "50-02",
+              "label": "Calatayud"
+            },
+            {
+              "code": "50-03",
+              "label": "Ejea de los Caballeros"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "label": "Principado de Asturias",
+      "provincias": [
+        {
+          "code": "33",
+          "label": "Asturias",
+          "poblaciones": [
+            {
+              "code": "33-01",
+              "label": "Oviedo"
+            },
+            {
+              "code": "33-02",
+              "label": "Gijón"
+            },
+            {
+              "code": "33-03",
+              "label": "Avilés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "label": "Illes Balears",
+      "provincias": [
+        {
+          "code": "07",
+          "label": "Illes Balears",
+          "poblaciones": [
+            {
+              "code": "07-01",
+              "label": "Palma"
+            },
+            {
+              "code": "07-02",
+              "label": "Manacor"
+            },
+            {
+              "code": "07-03",
+              "label": "Eivissa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "label": "Canarias",
+      "provincias": [
+        {
+          "code": "35",
+          "label": "Las Palmas",
+          "poblaciones": [
+            {
+              "code": "35-01",
+              "label": "Las Palmas de Gran Canaria"
+            },
+            {
+              "code": "35-02",
+              "label": "Telde"
+            },
+            {
+              "code": "35-03",
+              "label": "Arrecife"
+            }
+          ]
+        },
+        {
+          "code": "38",
+          "label": "Santa Cruz de Tenerife",
+          "poblaciones": [
+            {
+              "code": "38-01",
+              "label": "Santa Cruz de Tenerife"
+            },
+            {
+              "code": "38-02",
+              "label": "La Laguna"
+            },
+            {
+              "code": "38-03",
+              "label": "La Orotava"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "label": "Cantabria",
+      "provincias": [
+        {
+          "code": "39",
+          "label": "Cantabria",
+          "poblaciones": [
+            {
+              "code": "39-01",
+              "label": "Santander"
+            },
+            {
+              "code": "39-02",
+              "label": "Torrelavega"
+            },
+            {
+              "code": "39-03",
+              "label": "Castro-Urdiales"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "label": "Castilla y León",
+      "provincias": [
+        {
+          "code": "05",
+          "label": "Ávila",
+          "poblaciones": [
+            {
+              "code": "05-01",
+              "label": "Ávila"
+            },
+            {
+              "code": "05-02",
+              "label": "Arévalo"
+            },
+            {
+              "code": "05-03",
+              "label": "Arenas de San Pedro"
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "label": "Burgos",
+          "poblaciones": [
+            {
+              "code": "09-01",
+              "label": "Burgos"
+            },
+            {
+              "code": "09-02",
+              "label": "Miranda de Ebro"
+            },
+            {
+              "code": "09-03",
+              "label": "Aranda de Duero"
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "label": "León",
+          "poblaciones": [
+            {
+              "code": "24-01",
+              "label": "León"
+            },
+            {
+              "code": "24-02",
+              "label": "Ponferrada"
+            },
+            {
+              "code": "24-03",
+              "label": "Astorga"
+            }
+          ]
+        },
+        {
+          "code": "34",
+          "label": "Palencia",
+          "poblaciones": [
+            {
+              "code": "34-01",
+              "label": "Palencia"
+            },
+            {
+              "code": "34-02",
+              "label": "Guardo"
+            },
+            {
+              "code": "34-03",
+              "label": "Aguilar de Campoo"
+            }
+          ]
+        },
+        {
+          "code": "37",
+          "label": "Salamanca",
+          "poblaciones": [
+            {
+              "code": "37-01",
+              "label": "Salamanca"
+            },
+            {
+              "code": "37-02",
+              "label": "Béjar"
+            },
+            {
+              "code": "37-03",
+              "label": "Ciudad Rodrigo"
+            }
+          ]
+        },
+        {
+          "code": "40",
+          "label": "Segovia",
+          "poblaciones": [
+            {
+              "code": "40-01",
+              "label": "Segovia"
+            },
+            {
+              "code": "40-02",
+              "label": "Cuéllar"
+            },
+            {
+              "code": "40-03",
+              "label": "El Espinar"
+            }
+          ]
+        },
+        {
+          "code": "42",
+          "label": "Soria",
+          "poblaciones": [
+            {
+              "code": "42-01",
+              "label": "Soria"
+            },
+            {
+              "code": "42-02",
+              "label": "Almazán"
+            },
+            {
+              "code": "42-03",
+              "label": "El Burgo de Osma"
+            }
+          ]
+        },
+        {
+          "code": "47",
+          "label": "Valladolid",
+          "poblaciones": [
+            {
+              "code": "47-01",
+              "label": "Valladolid"
+            },
+            {
+              "code": "47-02",
+              "label": "Medina del Campo"
+            },
+            {
+              "code": "47-03",
+              "label": "Tordesillas"
+            }
+          ]
+        },
+        {
+          "code": "49",
+          "label": "Zamora",
+          "poblaciones": [
+            {
+              "code": "49-01",
+              "label": "Zamora"
+            },
+            {
+              "code": "49-02",
+              "label": "Benavente"
+            },
+            {
+              "code": "49-03",
+              "label": "Toro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "label": "Castilla-La Mancha",
+      "provincias": [
+        {
+          "code": "02",
+          "label": "Albacete",
+          "poblaciones": [
+            {
+              "code": "02-01",
+              "label": "Albacete"
+            },
+            {
+              "code": "02-02",
+              "label": "Hellín"
+            },
+            {
+              "code": "02-03",
+              "label": "Villarrobledo"
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "label": "Ciudad Real",
+          "poblaciones": [
+            {
+              "code": "13-01",
+              "label": "Ciudad Real"
+            },
+            {
+              "code": "13-02",
+              "label": "Puertollano"
+            },
+            {
+              "code": "13-03",
+              "label": "Tomelloso"
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "label": "Cuenca",
+          "poblaciones": [
+            {
+              "code": "16-01",
+              "label": "Cuenca"
+            },
+            {
+              "code": "16-02",
+              "label": "Tarancón"
+            },
+            {
+              "code": "16-03",
+              "label": "San Clemente"
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "label": "Guadalajara",
+          "poblaciones": [
+            {
+              "code": "19-01",
+              "label": "Guadalajara"
+            },
+            {
+              "code": "19-02",
+              "label": "Azuqueca de Henares"
+            },
+            {
+              "code": "19-03",
+              "label": "Sigüenza"
+            }
+          ]
+        },
+        {
+          "code": "45",
+          "label": "Toledo",
+          "poblaciones": [
+            {
+              "code": "45-01",
+              "label": "Toledo"
+            },
+            {
+              "code": "45-02",
+              "label": "Talavera de la Reina"
+            },
+            {
+              "code": "45-03",
+              "label": "Illescas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "label": "Cataluña",
+      "provincias": [
+        {
+          "code": "08",
+          "label": "Barcelona",
+          "poblaciones": [
+            {
+              "code": "08-01",
+              "label": "Barcelona"
+            },
+            {
+              "code": "08-02",
+              "label": "Badalona"
+            },
+            {
+              "code": "08-03",
+              "label": "Sabadell"
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "label": "Girona",
+          "poblaciones": [
+            {
+              "code": "17-01",
+              "label": "Girona"
+            },
+            {
+              "code": "17-02",
+              "label": "Figueres"
+            },
+            {
+              "code": "17-03",
+              "label": "Blanes"
+            }
+          ]
+        },
+        {
+          "code": "25",
+          "label": "Lleida",
+          "poblaciones": [
+            {
+              "code": "25-01",
+              "label": "Lleida"
+            },
+            {
+              "code": "25-02",
+              "label": "Balaguer"
+            },
+            {
+              "code": "25-03",
+              "label": "Tàrrega"
+            }
+          ]
+        },
+        {
+          "code": "43",
+          "label": "Tarragona",
+          "poblaciones": [
+            {
+              "code": "43-01",
+              "label": "Tarragona"
+            },
+            {
+              "code": "43-02",
+              "label": "Reus"
+            },
+            {
+              "code": "43-03",
+              "label": "Tortosa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "label": "Comunitat Valenciana",
+      "provincias": [
+        {
+          "code": "03",
+          "label": "Alicante/Alacant",
+          "poblaciones": [
+            {
+              "code": "03-01",
+              "label": "Alicante"
+            },
+            {
+              "code": "03-02",
+              "label": "Elche"
+            },
+            {
+              "code": "03-03",
+              "label": "Benidorm"
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "label": "Castellón/Castelló",
+          "poblaciones": [
+            {
+              "code": "12-01",
+              "label": "Castelló de la Plana"
+            },
+            {
+              "code": "12-02",
+              "label": "Vila-real"
+            },
+            {
+              "code": "12-03",
+              "label": "Vinaròs"
+            }
+          ]
+        },
+        {
+          "code": "46",
+          "label": "Valencia/València",
+          "poblaciones": [
+            {
+              "code": "46-01",
+              "label": "València"
+            },
+            {
+              "code": "46-02",
+              "label": "Gandia"
+            },
+            {
+              "code": "46-03",
+              "label": "Torrent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "label": "Extremadura",
+      "provincias": [
+        {
+          "code": "06",
+          "label": "Badajoz",
+          "poblaciones": [
+            {
+              "code": "06-01",
+              "label": "Badajoz"
+            },
+            {
+              "code": "06-02",
+              "label": "Mérida"
+            },
+            {
+              "code": "06-03",
+              "label": "Don Benito"
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "label": "Cáceres",
+          "poblaciones": [
+            {
+              "code": "10-01",
+              "label": "Cáceres"
+            },
+            {
+              "code": "10-02",
+              "label": "Plasencia"
+            },
+            {
+              "code": "10-03",
+              "label": "Trujillo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "label": "Galicia",
+      "provincias": [
+        {
+          "code": "15",
+          "label": "A Coruña",
+          "poblaciones": [
+            {
+              "code": "15-01",
+              "label": "A Coruña"
+            },
+            {
+              "code": "15-02",
+              "label": "Santiago de Compostela"
+            },
+            {
+              "code": "15-03",
+              "label": "Ferrol"
+            }
+          ]
+        },
+        {
+          "code": "27",
+          "label": "Lugo",
+          "poblaciones": [
+            {
+              "code": "27-01",
+              "label": "Lugo"
+            },
+            {
+              "code": "27-02",
+              "label": "Monforte de Lemos"
+            },
+            {
+              "code": "27-03",
+              "label": "Viveiro"
+            }
+          ]
+        },
+        {
+          "code": "32",
+          "label": "Ourense",
+          "poblaciones": [
+            {
+              "code": "32-01",
+              "label": "Ourense"
+            },
+            {
+              "code": "32-02",
+              "label": "Verín"
+            },
+            {
+              "code": "32-03",
+              "label": "O Carballiño"
+            }
+          ]
+        },
+        {
+          "code": "36",
+          "label": "Pontevedra",
+          "poblaciones": [
+            {
+              "code": "36-01",
+              "label": "Pontevedra"
+            },
+            {
+              "code": "36-02",
+              "label": "Vigo"
+            },
+            {
+              "code": "36-03",
+              "label": "Vilagarcía de Arousa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "label": "Comunidad de Madrid",
+      "provincias": [
+        {
+          "code": "28",
+          "label": "Madrid",
+          "poblaciones": [
+            {
+              "code": "28-01",
+              "label": "Madrid"
+            },
+            {
+              "code": "28-02",
+              "label": "Leganés"
+            },
+            {
+              "code": "28-03",
+              "label": "Getafe"
+            },
+            {
+              "code": "28-04",
+              "label": "Alcorcón"
+            },
+            {
+              "code": "28-05",
+              "label": "Móstoles"
+            },
+            {
+              "code": "28-06",
+              "label": "Alcalá de Henares"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "label": "Región de Murcia",
+      "provincias": [
+        {
+          "code": "30",
+          "label": "Murcia",
+          "poblaciones": [
+            {
+              "code": "30-01",
+              "label": "Murcia"
+            },
+            {
+              "code": "30-02",
+              "label": "Cartagena"
+            },
+            {
+              "code": "30-03",
+              "label": "Lorca"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "label": "Comunidad Foral de Navarra",
+      "provincias": [
+        {
+          "code": "31",
+          "label": "Navarra",
+          "poblaciones": [
+            {
+              "code": "31-01",
+              "label": "Pamplona"
+            },
+            {
+              "code": "31-02",
+              "label": "Tudela"
+            },
+            {
+              "code": "31-03",
+              "label": "Estella-Lizarra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "label": "País Vasco",
+      "provincias": [
+        {
+          "code": "01",
+          "label": "Álava/Araba",
+          "poblaciones": [
+            {
+              "code": "01-01",
+              "label": "Vitoria-Gasteiz"
+            },
+            {
+              "code": "01-02",
+              "label": "Laudio"
+            },
+            {
+              "code": "01-03",
+              "label": "Amurrio"
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "label": "Gipuzkoa",
+          "poblaciones": [
+            {
+              "code": "20-01",
+              "label": "Donostia-San Sebastián"
+            },
+            {
+              "code": "20-02",
+              "label": "Irun"
+            },
+            {
+              "code": "20-03",
+              "label": "Eibar"
+            }
+          ]
+        },
+        {
+          "code": "48",
+          "label": "Bizkaia",
+          "poblaciones": [
+            {
+              "code": "48-01",
+              "label": "Bilbao"
+            },
+            {
+              "code": "48-02",
+              "label": "Barakaldo"
+            },
+            {
+              "code": "48-03",
+              "label": "Getxo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "label": "La Rioja",
+      "provincias": [
+        {
+          "code": "26",
+          "label": "La Rioja",
+          "poblaciones": [
+            {
+              "code": "26-01",
+              "label": "Logroño"
+            },
+            {
+              "code": "26-02",
+              "label": "Calahorra"
+            },
+            {
+              "code": "26-03",
+              "label": "Haro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "label": "Ceuta",
+      "provincias": [
+        {
+          "code": "51",
+          "label": "Ceuta",
+          "poblaciones": [
+            {
+              "code": "51-01",
+              "label": "Ceuta"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "label": "Melilla",
+      "provincias": [
+        {
+          "code": "52",
+          "label": "Melilla",
+          "poblaciones": [
+            {
+              "code": "52-01",
+              "label": "Melilla"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<h1>Mis tareas</h1>
+
+<form (submit)="$event.preventDefault(); anadir(campo)">
+  <input #campo placeholder="Nueva tarea…" aria-label="Nueva tarea" />
+  <button type="submit">Añadir</button>
+</form>
+
+<ul>
+  <button (click)="seleccionarTodas()">Seleccionar todas</button>
+  @for (tarea of tareas(); track tarea.id) {
+    <li [class.hecha]="tarea.hecha">
+      <label>
+        <input type="checkbox" [checked]="tarea.hecha" (change)="alternar(tarea.id)" />
+        {{ tarea.texto }}
+      </label>
+      <button class="borrar" (click)="borrar(tarea.id)" aria-label="Borrar">✕</button>
+    </li>
+  } @empty {
+    <li class="vacia">No hay tareas. ¡Añade la primera!</li>
+  } @if (tareas().length > 0 && pendientes() === 0) {
+    <li class="completadas"> ¡YUPI! Ya no hay tareas pendientes.</li>
+  }
+
+<footer>
+  <span>{{ pendientes() }} pendiente{{ pendientes() === 1 ? '' : 's' }}</span>
+  <button (click)="limpiarHechas()" [disabled]="pendientes() === tareas().length">
+    Borrar completadas
+  </button>
+</footer>

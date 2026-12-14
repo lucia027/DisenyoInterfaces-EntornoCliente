@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<provincias>
+  <provincia codigo="04" comunidad="01">
+    <nombre>Almería</nombre>
+  </provincia>
+  <provincia codigo="11" comunidad="01">
+    <nombre>Cádiz</nombre>
+  </provincia>
+  <provincia codigo="14" comunidad="01">
+    <nombre>Córdoba</nombre>
+  </provincia>
+  <provincia codigo="18" comunidad="01">
+    <nombre>Granada</nombre>
+  </provincia>
+  <provincia codigo="21" comunidad="01">
+    <nombre>Huelva</nombre>
+  </provincia>
+  <provincia codigo="23" comunidad="01">
+    <nombre>Jaén</nombre>
+  </provincia>
+  <provincia codigo="29" comunidad="01">
+    <nombre>Málaga</nombre>
+  </provincia>
+  <provincia codigo="41" comunidad="01">
+    <nombre>Sevilla</nombre>
+  </provincia>
+  <provincia codigo="22" comunidad="02">
+    <nombre>Huesca</nombre>
+  </provincia>
+  <provincia codigo="44" comunidad="02">
+    <nombre>Teruel</nombre>
+  </provincia>
+  <provincia codigo="50" comunidad="02">
+    <nombre>Zaragoza</nombre>
+  </provincia>
+  <provincia codigo="33" comunidad="03">
+    <nombre>Asturias</nombre>
+  </provincia>
+  <provincia codigo="07" comunidad="04">
+    <nombre>Illes Balears</nombre>
+  </provincia>
+  <provincia codigo="35" comunidad="05">
+    <nombre>Las Palmas</nombre>
+  </provincia>
+  <provincia codigo="38" comunidad="05">
+    <nombre>Santa Cruz de Tenerife</nombre>
+  </provincia>
+  <provincia codigo="39" comunidad="06">
+    <nombre>Cantabria</nombre>
+  </provincia>
+  <provincia codigo="05" comunidad="07">
+    <nombre>Ávila</nombre>
+  </provincia>
+  <provincia codigo="09" comunidad="07">
+    <nombre>Burgos</nombre>
+  </provincia>
+  <provincia codigo="24" comunidad="07">
+    <nombre>León</nombre>
+  </provincia>
+  <provincia codigo="34" comunidad="07">
+    <nombre>Palencia</nombre>
+  </provincia>
+  <provincia codigo="37" comunidad="07">
+    <nombre>Salamanca</nombre>
+  </provincia>
+  <provincia codigo="40" comunidad="07">
+    <nombre>Segovia</nombre>
+  </provincia>
+  <provincia codigo="42" comunidad="07">
+    <nombre>Soria</nombre>
+  </provincia>
+  <provincia codigo="47" comunidad="07">
+    <nombre>Valladolid</nombre>
+  </provincia>
+  <provincia codigo="49" comunidad="07">
+    <nombre>Zamora</nombre>
+  </provincia>
+  <provincia codigo="02" comunidad="08">
+    <nombre>Albacete</nombre>
+  </provincia>
+  <provincia codigo="13" comunidad="08">
+    <nombre>Ciudad Real</nombre>
+  </provincia>
+  <provincia codigo="16" comunidad="08">
+    <nombre>Cuenca</nombre>
+  </provincia>
+  <provincia codigo="19" comunidad="08">
+    <nombre>Guadalajara</nombre>
+  </provincia>
+  <provincia codigo="45" comunidad="08">
+    <nombre>Toledo</nombre>
+  </provincia>
+  <provincia codigo="08" comunidad="09">
+    <nombre>Barcelona</nombre>
+  </provincia>
+  <provincia codigo="17" comunidad="09">
+    <nombre>Girona</nombre>
+  </provincia>
+  <provincia codigo="25" comunidad="09">
+    <nombre>Lleida</nombre>
+  </provincia>
+  <provincia codigo="43" comunidad="09">
+    <nombre>Tarragona</nombre>
+  </provincia>
+  <provincia codigo="03" comunidad="10">
+    <nombre>Alicante/Alacant</nombre>
+  </provincia>
+  <provincia codigo="12" comunidad="10">
+    <nombre>Castellón/Castelló</nombre>
+  </provincia>
+  <provincia codigo="46" comunidad="10">
+    <nombre>Valencia/València</nombre>
+  </provincia>
+  <provincia codigo="06" comunidad="11">
+    <nombre>Badajoz</nombre>
+  </provincia>
+  <provincia codigo="10" comunidad="11">
+    <nombre>Cáceres</nombre>
+  </provincia>
+  <provincia codigo="15" comunidad="12">
+    <nombre>A Coruña</nombre>
+  </provincia>
+  <provincia codigo="27" comunidad="12">
+    <nombre>Lugo</nombre>
+  </provincia>
+  <provincia codigo="32" comunidad="12">
+    <nombre>Ourense</nombre>
+  </provincia>
+  <provincia codigo="36" comunidad="12">
+    <nombre>Pontevedra</nombre>
+  </provincia>
+  <provincia codigo="28" comunidad="13">
+    <nombre>Madrid</nombre>
+  </provincia>
+  <provincia codigo="30" comunidad="14">
+    <nombre>Murcia</nombre>
+  </provincia>
+  <provincia codigo="31" comunidad="15">
+    <nombre>Navarra</nombre>
+  </provincia>
+  <provincia codigo="01" comunidad="16">
+    <nombre>Álava/Araba</nombre>
+  </provincia>
+  <provincia codigo="20" comunidad="16">
+    <nombre>Gipuzkoa</nombre>
+  </provincia>
+  <provincia codigo="48" comunidad="16">
+    <nombre>Bizkaia</nombre>
+  </provincia>
+  <provincia codigo="26" comunidad="17">
+    <nombre>La Rioja</nombre>
+  </provincia>
+  <provincia codigo="51" comunidad="18">
+    <nombre>Ceuta</nombre>
+  </provincia>
+  <provincia codigo="52" comunidad="19">
+    <nombre>Melilla</nombre>
+  </provincia>
+</provincias>

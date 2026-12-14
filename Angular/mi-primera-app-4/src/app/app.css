@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  font-family: system-ui, sans-serif;
+  padding: 1rem 1.5rem;
+}
+
+ul {
+  padding-left: 1rem;
+}
+
+li {
+  margin: 0.4rem 0;
+}
+
+li.superado {
+  color: #666;
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #dff5e3;
+  color: #1b6b2c;
+}
+
+.etiqueta.pendiente {
+  background: #ffe1e6;
+  color: #a10026;
+}
+
+select {
+  font: inherit;
+  padding: 0.4rem;
+}
